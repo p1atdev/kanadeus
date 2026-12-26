@@ -5,7 +5,7 @@ import { digest, earlierNote } from './project.js'
 import { frames, request, angleSources, angleFile } from '../kit/src/commission.js'
 import { roles, rigs, lastRig } from '../kit/src/studio.js'
 
-const install = 'npm ci --ignore-scripts --no-audit --no-fund'
+const install = 'bun install --frozen-lockfile --ignore-scripts'
 
 export async function showBrief(job, s, desk, noteLabel, save) {
   const find = (id) => job.takes.find((a) => a.id === id)
@@ -152,7 +152,7 @@ export async function showBrief(job, s, desk, noteLabel, save) {
   const updateGuide = update
     ? 'From the work folder, use the settings, feedback and guides in ' + update +
       '/ for this assignment. For brief.mjs, rig.mjs, retouch.mjs and faces.mjs, put --update ' +
-      update + ' before the other arguments. Preview with npm run agent:preview -- --update ' + update +
+      update + ' before the other arguments. Preview with bun run agent:preview --update ' + update +
       '. If tools/settings.mjs lacks assignmentArgs, this is an older kit. Use the installed skill linked by AGENTS.md. Check the job and reference match, then work in a separate copy of the kit with this update’s commission.json and brief.txt at its root. Omit --update in that copy. Preserve the original folder.'
     : ''
   const steps = tag('ol', '', 'handoffSteps')
@@ -227,7 +227,7 @@ export async function showBrief(job, s, desk, noteLabel, save) {
       ? 'Open START.md and ' + update + '/brief.txt in the existing work folder. If the update is missing, stop and tell me. Follow the setup in that brief before running any tools and preserve earlier files.'
       : 'Read brief.txt and START.md in this folder.',
     first
-      ? 'Check for Node.js 24 and npm. If the kit needs dependencies, ask me before running `' + install + '`.'
+      ? 'Check for Bun 1.4.2. If the kit needs dependencies, ask me before running `' + install + '`.'
       : '',
     'Complete only this assignment. Keep the work here and tell me exactly which files to load into Kanadeus.',
   ].filter(Boolean).join(' ')

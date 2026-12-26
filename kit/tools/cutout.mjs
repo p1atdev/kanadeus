@@ -146,7 +146,7 @@ export function saveProof(dir, result) {
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [root, out] = process.argv.slice(2)
-  if (!root || !out) throw Error('Use npm run cutout -- parts-01 proof-01')
+  if (!root || !out) throw Error('Use bun run cutout parts-01 proof-01')
   const result = cutout(root)
   fs.mkdirSync(out)
   saveProof(out, result)

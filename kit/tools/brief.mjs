@@ -4,7 +4,7 @@ import { assignmentArgs } from './settings.mjs'
 const { args, order: c, dir } = assignmentArgs()
 const mode = args[0] || '--preview'
 if (!dir && !fs.existsSync('session.json') && fs.existsSync('updates'))
-  throw Error('Choose the update in your request with npm run agent:preview -- --update updates/<id>.')
+  throw Error('Choose the update in your request with bun run agent:preview --update updates/<id>.')
 const prompt = [
   dir ? fs.readFileSync(dir + 'brief.txt', 'utf8') : request(c),
   !dir && fs.existsSync('brief.txt') && 'Read brief.txt and START.md in this folder for any attached guides, revision details and client notes. Use the current commission.json for the assignment.',

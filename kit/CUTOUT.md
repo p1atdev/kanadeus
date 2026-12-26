@@ -34,11 +34,11 @@ Set `artwork` to `"cutout"` in commission.json. Place `reference.png` in the kit
 Run from the kit root with unused output folders.
 
 ```sh
-npm run cutout -- parts-01 proof-01
-npm run rig -- --cutout parts-01 take-01
-npm run review -- take-01 check-01 --reference reference.png --painting take-01/painting.png
+bun run cutout parts-01 proof-01
+bun run rig --cutout parts-01 take-01
+bun run review take-01 check-01 --reference reference.png --painting take-01/painting.png
 ```
 
-The first command writes `painting.png` for the neutral character, `flattened.png` with its background restored and `cutout.json` with pixel counts and hashes. The check covers every visible RGBA sample at native resolution. It ignores RGB under zero alpha. A wrong color, missing pixel, double owner or exposed fill stops the build. The rig command repeats this check, assembles editable layers and writes a player and Iki model. A trusted optional fitting module can follow the output folder, as in `npm run rig -- --cutout parts-01 take-02 fit.mjs`. Use it for `follow` and `calibrate` only.
+The first command writes `painting.png` for the neutral character, `flattened.png` with its background restored and `cutout.json` with pixel counts and hashes. The check covers every visible RGBA sample at native resolution. It ignores RGB under zero alpha. A wrong color, missing pixel, double owner or exposed fill stops the build. The rig command repeats this check, assembles editable layers and writes a player and Iki model. A trusted optional fitting module can follow the output folder, as in `bun run rig --cutout parts-01 take-02 fit.mjs`. Use it for `follow` and `calibrate` only.
 
 **Review the actual rig separately.** Matching hashes prove the layered reconstruction. They cannot guarantee the artist chose good cuts, the right background or correct neutral visibility in the player. Open the saved model, compare the exported rest against the painting and inspect turns, blinks, mouth openings, weight shifts and spring settling. Look for bright seams, floating ink and duplicates. Repair mask ownership, hidden coverage or the rig where the error starts. Keep previous proofs. Use `--previous check-01` on a new review for a matched comparison.

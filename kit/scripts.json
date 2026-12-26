@@ -1,9 +1,9 @@
 {
-  "handoff": "node tools/handoff.mjs",
-  "cutout": "node tools/cutout.mjs",
-  "build": "node tools/bundle.mjs",
-  "rig": "node tools/rig.mjs",
-  "refine": "node tools/refine.mjs",
-  "review": "node tools/review.mjs",
-  "agent:preview": "node tools/brief.mjs"
+  "handoff": "bun tools/handoff.mjs",
+  "cutout": "bun tools/cutout.mjs",
+  "build": "bun tools/bundle.mjs",
+  "rig": "bun tools/rig.mjs",
+  "refine": "bun tools/refine.mjs",
+  "review": "bun tools/review.mjs",
+  "agent:preview": "bun tools/brief.mjs"
 }

@@ -51,7 +51,7 @@ for (const page of ['src/page.html', 'src/playback.html']) {
   assert.ok(offline[page].includes(offline.LICENSE) && offline[page].includes(offline.NOTICE))
 }
 assert.equal(JSON.parse(offline['package.json']).license, 'Apache-2.0')
-assert.equal(JSON.parse(offline['package-lock.json']).packages[''].license, 'Apache-2.0')
+assert.ok(!Object.hasOwn(offline, 'package-lock.json'))
 assert.deepEqual(Object.keys(media.lesson), ['poster', 'film'])
 assert.match(media.lesson.poster, /^data:image\/jpeg;base64,/)
 assert.match(media.lesson.film, /^data:video\/mp4;base64,/)
@@ -70,10 +70,14 @@ for (const [name, body] of Object.entries(offline)) {
   assert.ok(libraryKit[name] === expected, 'Unexpected library difference in ' + name)
 }
 assert.ok(offline['src/studio.js'].includes('viewing size'))
-assert.match(offline['START.md'], /Copy agent request.*manual setup.*npm ci --ignore-scripts/)
+assert.match(offline['START.md'], /Copy agent request.*manual setup.*bun install --frozen-lockfile --ignore-scripts/)
 assert.match(offline['START.md'], /Artist self-review · recommended for beginners[\s\S]*Import take[\s\S]*Check with me · guided steps only/)
 assert.ok(offline['tools/watch.mjs'] && offline['tools/travel.mjs'])
-assert.equal(JSON.parse(offline['package-lock.json']).name, JSON.parse(offline['package.json']).name)
+const kitPackage = JSON.parse(offline['package.json'])
+const workspace = Bun.JSONC.parse(offline['bun.lock']).workspaces['']
+for (const field of ['name', 'dependencies', 'devDependencies'])
+  assert.deepEqual(workspace[field], kitPackage[field])
+assert.ok(Object.values(kitPackage.scripts).every(command => command.startsWith('bun ')))
 console.log('PASS · public package, lesson media and matching commission tools')
 const library = fs.mkdtempSync(path.join(path.dirname(root), 'beta-qa-'))
 console.log(library)
@@ -93,7 +97,7 @@ if (process.platform === 'win32') {
     }
   )
   assert.equal(cmd.status, 1, cmd.stderr)
-  assert.match(cmd.stdout, /Install Node.js 24/)
+  assert.match(cmd.stdout, /Install Bun 1.4.2/)
 }
 const channel = process.argv[3] || 'chrome'
 assert.ok(['chrome', 'msedge'].includes(channel), 'Choose chrome or msedge')
@@ -366,7 +370,7 @@ try {
   await p.click('.handoffAction button.secondary')
   const prompt = p.locator('[aria-label="ZIP request for agent"]')
   await prompt.waitFor()
-  assert.match(await prompt.inputValue(), /brief.txt.*ask me before running `npm ci --ignore-scripts/)
+  assert.match(await prompt.inputValue(), /brief.txt.*ask me before running `bun install --frozen-lockfile --ignore-scripts/)
   assert.ok(await prompt.evaluate((el) => el.selectionStart === 0 && el.selectionEnd === el.value.length))
   await p.locator('#content details[open] summary').first().click()
   const zip = await download(p, () => p.getByText('Download kit and brief', { exact: true }).click())
@@ -573,7 +577,7 @@ try {
   assert.equal(await single.innerText('#content blockquote'), 'Let the hair settle. '.repeat(18).trim())
   assert.match(await single.innerText('#content .proofNote'), /Fix the seam at the shoulder/)
   assert.match(await single.innerText('#content'), /same work folder/)
-  assert.doesNotMatch(await single.innerText('#content'), /npm ci|new folder/)
+  assert.doesNotMatch(await single.innerText('#content'), /bun install|new folder/)
   const update = (await single.inputValue('[aria-label="ZIP request for agent"]')).match(/updates\/[a-f0-9]{12}/)[0]
   const repair = await download(
     single,

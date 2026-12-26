@@ -5,13 +5,16 @@
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.2",
   "engines": {
-    "node": ">=24"
+    "bun": ">=1.4.2"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "node tests/beta.mjs",
-    "start": "node dist/windows/start.mjs --open"
+    "build": "bun scripts/build.mjs",
+    "compile": "bun run build && bun build --compile --no-compile-autoload-dotenv --no-compile-autoload-bunfig local/standalone.mjs --outfile dist/kanadeus",
+    "test": "bun tests/beta.mjs",
+    "test:compiled": "bun tests/compiled.mjs",
+    "start": "bun dist/windows/start.mjs --open"
   },
   "dependencies": {
     "@ikijs/editor": "0.46.0",
@@ -20,7 +23,6 @@
   },
   "devDependencies": {
     "@napi-rs/canvas": "1.2.1",
-    "esbuild": "0.25.12",
     "playwright-core": "1.62.1"
   }
 }

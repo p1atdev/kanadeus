@@ -16,7 +16,7 @@ const from = args[0],
   custom = from === '--draw',
   keep = from === '--cutout'
 if (custom && !args[1])
-  throw Error('Supply a trusted drawing module. Example: npm run rig -- --draw art.mjs take-01')
+  throw Error('Supply a trusted drawing module. Example: bun run rig --draw art.mjs take-01')
 if (keep && !args[1]) throw Error('Supply a folder with manifest.json.')
 let output = args[custom || keep ? 2 : 1]
 if (!output) {

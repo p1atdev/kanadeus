@@ -292,10 +292,10 @@ async function prepare(work, s, text, load, tools) {
   const minutes = s.job.order.minutes
   const protocol = [
     'Kanadeus local assignment. Only handle this step. Do not start another agent.',
-    'Use this work folder. If dependencies are missing, ask before installing them with npm ci --ignore-scripts --no-audit --no-fund. Do not overwrite earlier work.',
-    'At each meaningful milestone run node studio.mjs status ' +
+    'Use this work folder. If dependencies are missing, ask before installing them with bun install --frozen-lockfile --ignore-scripts. Do not overwrite earlier work.',
+    'At each meaningful milestone run bun studio.mjs status ' +
       ticket +
-      ' "short update for the client". For a blocker use node studio.mjs pause ' +
+      ' "short update for the client". For a blocker use bun studio.mjs pause ' +
       ticket +
       ' "what is needed".',
     ...(canShow && tools['studio.mjs'].includes('--phase') ? [
@@ -303,11 +303,11 @@ async function prepare(work, s, text, load, tools) {
       (minutes ? 'This brief has a shared target of ' + minutes + ' minutes. ' : 'No time target. ') +
       Math.floor((s.elapsed || 0) / 1000) + ' seconds of earlier agent time recorded for this commission.',
       role === 'one-shot'
-        ? 'Report each phase when it starts. Use --phase plan, paint, rig, animate or review on status. Example: node studio.mjs status ' + ticket + ' "Painting the layers" --phase paint. Add --preview on the same command when ready. Update the phase again if you go back for fixes.'
+        ? 'Report each phase when it starts. Use --phase plan, paint, rig, animate or review on status. Example: bun studio.mjs status ' + ticket + ' "Painting the layers" --phase paint. Add --preview on the same command when ready. Update the phase again if you go back for fixes.'
         : 'The studio already knows your phase from the assigned role.',
     ] : []),
     ...(canShow
-      ? ['Show your actual work on the client’s canvas. When available, share a rough drawing, finished painting, retouch and playable rehearsal for your assigned step. Run node studio.mjs status ' +
+      ? ['Show your actual work on the client’s canvas. When available, share a rough drawing, finished painting, retouch and playable rehearsal for your assigned step. Run bun studio.mjs status ' +
         ticket + ' "short caption for this milestone" --preview relative/file.png (or relative/character.iki). Use only your own output in this folder. Up to 8 different previews, 16 MB each. For larger files share a smaller PNG. Keep working after each update. Previews do not deliver the assignment.']
       : []),
     ...(canShow && ['one-shot', 'artist', 'retoucher'].includes(role) ? [
@@ -316,7 +316,7 @@ async function prepare(work, s, text, load, tools) {
         ? ' Label PNGs with --kind rough, detail, painting or retouch. Share a finished area of an unfinished study with --preview study.png --crop x,y,width,height using real pixel coordinates. This saves only the detail. Or share an existing crop with --preview eyes.png --kind detail.'
         : ''),
     ] : []),
-    'To deliver, run node studio.mjs finish ' +
+    'To deliver, run bun studio.mjs finish ' +
       ticket +
       ' ' +
       finish +
@@ -511,7 +511,7 @@ export function library(root, tools) {
         folder: work,
         differences: await instructionDifferences(work, tools, s),
         request:
-          'In the following Kanadeus work folder, run node studio.mjs begin ' +
+          'In the following Kanadeus work folder, run bun studio.mjs begin ' +
           s.ticket +
           ' and follow the printed assignment for this step only. Report progress and deliver with studio.mjs as instructed.\n\n' +
           work,

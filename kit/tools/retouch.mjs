@@ -10,7 +10,7 @@ const { args, order: job } = assignmentArgs('retoucher')
 const [config, reference, before, after, out, registration, ...extra] = args
 if (!out || extra.length)
   throw Error(
-    'Use node tools/retouch.mjs finish.json reference.png before.layers.json after.layers.json proof-dir [x,y,w,h]'
+    'Use bun tools/retouch.mjs finish.json reference.png before.layers.json after.layers.json proof-dir [x,y,w,h]'
   )
 const { crops } = JSON.parse(fs.readFileSync(config, 'utf8'))
 if (!Array.isArray(crops) || !crops.length || crops.length > 10)

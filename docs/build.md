@@ -1,18 +1,33 @@
 # Building Kanadeus
 
-The repository contains the browser studio, the local library service, the editable Kanadeus tools and the two rendered media files used in the lesson. The build needs Node.js 24 and npm. The integration tests also need desktop Chrome or Edge.
+The repository contains the browser studio, the local library service, the editable Kanadeus tools and the two rendered media files used in the lesson. The build needs [Bun](https://bun.com/) 1.4.2 or later. The integration tests also need desktop Chrome or Edge.
 
 ## From a fresh checkout
 
 ```sh
-npm ci --ignore-scripts --no-audit --no-fund
-npm run build
-npm test
+bun install --frozen-lockfile --ignore-scripts
+bun run build
+bun run test
 ```
 
 Run these commands in the repository root. One lockfile supplies the studio and the work folders it generates. The lesson media is included for offline playback. No account, character rig or generation service is needed to build or test the studio.
 
-The build writes the Windows ZIP and its SHA-256 checksum to `dist/`. Open `dist/windows/Studio.html` for the ZIP workflow. For the PC library, run `npm start`. To run the tests in Edge, use `npm test -- dist/windows msedge`.
+The build writes the Windows ZIP and its SHA-256 checksum to `dist/`. Open `dist/windows/Studio.html` for the ZIP workflow. For the PC library, run `bun run start`. To run the tests in Edge, use `bun run test dist/windows msedge`.
+
+## Standalone executable
+
+```sh
+bun run compile
+bun run test:compiled
+```
+
+`bun compile` is shorthand for `bun run compile`. It rebuilds the distribution and runs `bun build --compile` for the current OS and CPU. The executable embeds the studio HTML, lesson and work folder templates. The test copies just the executable into a temporary directory, starts it without Bun on the search path and checks that it can create a commission.
+
+To cross-compile for Windows x64, run `bun run compile --target=bun-windows-x64`. Bun downloads the target runtime on the first build. Run the resulting `dist/kanadeus.exe` on Windows to test it.
+
+Run `./dist/kanadeus` on macOS or Linux, or `.\dist\kanadeus.exe` on Windows. Open the printed loopback URL and keep the terminal open. Press Ctrl+C to stop. The studio itself needs only the executable and a browser. Running the editable tools in a generated work folder requires Bun. Follow that folder’s `START.md` for installation.
+
+By default the server uses port 4317 and stores projects in `library/` beside the executable or the extracted `start.mjs`. Move the executable to a writable folder before creating projects, or set `KANADEUS_HOME` to a persistent library directory. Set `KANADEUS_PORT` to change the port. The compiled app reads these variables from the process environment and ignores local `.env` and `bunfig.toml` files.
 
 ## Where to make changes
 
@@ -35,11 +50,12 @@ The build writes the Windows ZIP and its SHA-256 checksum to `dist/`. Open `dist
 | [commission.svg](commission.svg) | Shows what the client and agent exchange. The build embeds the README diagram in the offline setup guide. |
 | [local/worker](../local/worker/) | The ticket runner added to PC orders |
 | [scripts/build.mjs](../scripts/build.mjs) | Bundles the studio and the server, then packages the Windows files and notices |
+| [local/standalone.mjs](../local/standalone.mjs) | Embeds the generated studio and tools for the standalone executable |
 | [tests/beta.mjs](../tests/beta.mjs) | Runs both workspaces against synthetic inputs in a temporary test library |
 
 The build removes the `.in` suffix from the two agent instruction templates when preparing a work folder. Keep the opening of [kit/README.md](../kit/README.md) in sync with [kit/START.md](../kit/START.md). The PC library substitutes [its own setup steps](../kit/LOCAL.md) there.
 
-To add a tool, list its path in the manifest and any npm command in [kit/scripts.json](../kit/scripts.json). Keep demonstration art, client data and credentials outside the kit. Rebuild before running the browser tests.
+To add a tool, list its path in the manifest and any Bun script in [kit/scripts.json](../kit/scripts.json). Keep demonstration art, client data and credentials outside the kit. Rebuild before running the browser tests.
 
 ## Follow a commission
 
@@ -51,14 +67,14 @@ In both workspaces, the browser owns the current review. A take has its own ID s
 
 **Client approval.** A delivery opens for review, including after artist self-review. Acceptance saves the chosen rig ID with the project. Reopening clears that choice and keeps takes and notes. Portable projects retain the decision. The journey test in [beta.mjs](../tests/beta.mjs) exercises preview isolation, withdrawal, approval and starting again.
 
-The library checks the project version before replacing the saved state. On delivery it records the new take and retires the ticket in one state update. If a save fails, keep the earlier review available for retry. When changing this flow, run the interrupted delivery test in [beta.mjs](../tests/beta.mjs) and the stale edit checks in [storage.mjs](../tests/storage.mjs) with `npm test`.
+The library checks the project version before replacing the saved state. On delivery it records the new take and retires the ticket in one state update. If a save fails, keep the earlier review available for retry. When changing this flow, run the interrupted delivery test in [beta.mjs](../tests/beta.mjs) and the stale edit checks in [storage.mjs](../tests/storage.mjs) with `bun run test`.
 
 ## Check a release
 
 Keep [LICENSE](../LICENSE), [NOTICE](../NOTICE), [Iki's license](../IKI-LICENSE.txt) and the [Kanade media terms](../ARTWORK.md) with the Windows download. Both commission workflows copy the software notices into the work folder. Each standalone HTML player carries the software notices in its source. Kanade's lesson stays in the studio.
 
 1. Run the build on a fresh checkout. Compare the archive with a second build using the same lockfile.
-2. Extract the ZIP into an empty folder. Use a writable Windows path with spaces. Run `npm test -- "path to extracted folder"` and `npm test -- "path to extracted folder" msedge`.
+2. Extract the ZIP into an empty folder. Use a writable Windows path with spaces. Run `bun run test "path to extracted folder"` and `bun run test "path to extracted folder" msedge`.
 3. Try the launcher. Check that Kanade's lesson plays, a request can be copied and an earlier review opens with both its original notes and its takes. Stop the local server with Ctrl+C.
 4. Attach only the Windows ZIP and its matching SHA-256 file to the GitHub release. The generated folder can contain test libraries or personal work.
 

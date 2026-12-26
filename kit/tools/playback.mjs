@@ -1,4 +1,4 @@
-import { build } from 'esbuild'
+import { browserScript } from './browser.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,19 +15,10 @@ export async function playback(out, source, settings) {
     soles,
     viewHeight: settings.viewHeight ?? 480,
   }
-  const { outputFiles } = await build({
-    entryPoints: [path.join(repo, 'src/playback.js')],
-    bundle: true,
-    write: false,
-    format: 'iife',
-    target: 'es2022',
-    platform: 'browser',
-    minify: true,
-    legalComments: 'inline',
-  })
+  const script = await browserScript(path.join(repo, 'src/playback.js'))
   const html = fs.readFileSync(path.join(repo, 'src/playback.html'), 'utf8')
   const data = JSON.stringify({ source, config }).replaceAll('<', '\\u003c')
-  const code = outputFiles[0].text.replace(/<\/script/gi, '<\\/script')
+  const code = script.replace(/<\/script/gi, '<\\/script')
   const tag = '<script>const reviewData=' + data + ';\n' + code + '</script>'
   const license = fs.readFileSync(path.join(repo, 'node_modules/@ikijs/engine/LICENSE'), 'utf8')
   fs.writeFileSync(

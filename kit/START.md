@@ -6,8 +6,8 @@ This folder contains the Kanadeus tools and your commission. Keep it together an
 
 **Redraw** uses the illustration as a reference for a new painting. Build editable layers from scratch, including hidden surfaces. Tell the client where details or motion differ. **Keep pixels** is experimental. Preserve existing visible pixels, draw missing areas and check for seams. Report what you actually tested and keep earlier takes.
 
-1. Have Node.js 24 with npm and Chrome or Edge on your PC. Open the folder containing `brief.txt` in your own coding agent, such as Codex or Claude Code. Downloading the kit starts no job.
-2. Choose **Copy agent request** in Kanadeus and paste it into your agent chat. Your agent can install the tools with your approval. If you prefer manual setup, run `npm ci --ignore-scripts --no-audit --no-fund` once in this folder before pasting the request. Both methods need internet access for the first install. The time target covers the whole commission. Your provider controls billing.
+1. Have Bun 1.4.2 and Chrome or Edge on your PC. Open the folder containing `brief.txt` in your own coding agent, such as Codex or Claude Code. Downloading the kit starts no job.
+2. Choose **Copy agent request** in Kanadeus and paste it into your agent chat. Your agent can install the tools with your approval. If you prefer manual setup, run `bun install --frozen-lockfile --ignore-scripts` once in this folder before pasting the request. Both methods need internet access for the first install. The time target covers the whole commission. Your provider controls billing.
 
 ## Artist self-review · recommended for beginners
 
@@ -17,11 +17,11 @@ For a change, pause on the detail, pin it, write a note and choose **Keep note**
 
 ## Check with me · guided steps only
 
-Import the drawing or rig before loading the agent’s JSON reply. You can make review decisions yourself. Extract each new brief into this folder and paste its request into the agent chat. Each brief has a separate folder under `updates`. The tools only need installing once. In an update, keep working at the kit root and pass `--update updates/<id>` before the arguments for `brief.mjs`, `rig.mjs`, `retouch.mjs` and `faces.mjs`. Use the exact folder in the copied request. Preview it with `npm run agent:preview -- --update updates/<id>`. Leave the original checkpoint intact.
+Import the drawing or rig before loading the agent’s JSON reply. You can make review decisions yourself. Extract each new brief into this folder and paste its request into the agent chat. Each brief has a separate folder under `updates`. The tools only need installing once. In an update, keep working at the kit root and pass `--update updates/<id>` before the arguments for `brief.mjs`, `rig.mjs`, `retouch.mjs` and `faces.mjs`. Use the exact folder in the copied request. Preview it with `bun run agent:preview --update updates/<id>`. Leave the original checkpoint intact.
 
 ## For the artist
 
-Keep the editable artwork and working files here. To deliver a reviewable painting, use `node tools/layers.mjs painting.png layers take-01.layers.json` with the actual proof and directory of registered RGB or RGBA layer PNGs. This writes a new review file with the painting, cropped PNGs and their original positions. Use a fresh name per take. For a cutout use the finished registered layers including the hidden continuations. Send the .layers.json file as the painting. The client can inspect it without loading the source into a drawing program.
+Keep the editable artwork and working files here. To deliver a reviewable painting, use `bun tools/layers.mjs painting.png layers take-01.layers.json` with the actual proof and directory of registered RGB or RGBA layer PNGs. This writes a new review file with the painting, cropped PNGs and their original positions. Use a fresh name per take. For a cutout use the finished registered layers including the hidden continuations. Send the .layers.json file as the painting. The client can inspect it without loading the source into a drawing program.
 
 For guided work keep the reply JSON separate. Name the actual painting or rig file in the evidence. Read RUN.md for the scope and STUDIO.md for the role.
 

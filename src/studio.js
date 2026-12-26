@@ -193,7 +193,7 @@ function setup() {
   modal(
     desk ? 'PC library setup' : 'ZIP setup',
     $('handoffDiagram').content.cloneNode(true),
-    guideLine('Before you start', 'On the Node.js download page at nodejs.org/en/download, choose 24.x LTS from the version menu and install it with npm. Sign in to a coding agent such as Codex or Claude Code.'),
+    guideLine('Before you start', 'Install Bun 1.4.2 or later from bun.com for the agent tools. Sign in to a coding agent such as Codex or Claude Code.'),
     guideLine('Workspace', 'Studio.html uses ZIPs and manual imports. Start Kanadeus.cmd opens the PC library for live previews and automatic collection. You start the agent in either case.'),
     steps,
     'The first install can require internet access. Check your provider’s privacy settings and fees before you send artwork.'

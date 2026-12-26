@@ -27,7 +27,7 @@ Set `viewHeight` in `finish.json` to the height of the whole unzoomed portrait i
 
 `23-stream` pairs identical inputs with springs off and on. The 20 Hz sample in `report.stream.parts` gives the largest projected vertex travel per mesh. Hidden vertices may move. The four separated peaks are diagnostics. Watch the visible edges during the actual client scene after testing the standard exercise.
 
-Run `node tools/watch.mjs review-dir new-folder 1` on a client scene early in motion review. Allow about 20 seconds for two 1× loops. Use a new folder and 2 for a second scene. The tool checks the visible physics canvas for frozen, blank and missing samples. Inspect `loops.png` in time order and check the player hash and timestamps in `loops.json`. The capture samples one frame per second. It cannot certify smoothness or prove a person watched the clip. Watch the loop boundary, read the acting before revealing the direction and state which checks were sampled only.
+Run `bun tools/watch.mjs review-dir new-folder 1` on a client scene early in motion review. Allow about 20 seconds for two 1× loops. Use a new folder and 2 for a second scene. The tool checks the visible physics canvas for frozen, blank and missing samples. Inspect `loops.png` in time order and check the player hash and timestamps in `loops.json`. The capture samples one frame per second. It cannot certify smoothness or prove a person watched the clip. Watch the loop boundary, read the acting before revealing the direction and state which checks were sampled only.
 
 ## Dedicated motion passes
 
@@ -38,9 +38,9 @@ The physics artist authors a small editable module exporting `tune(model)`. Tune
 The animator exports `scene(t)` with primary control values for seconds 0 through 10, plus optional `repertoire` as described below. Give each reaction a specific cause, a readable pause and a return to the original attitude. Check the loop with the solver running. On a revision, use the same study IDs for replacements.
 
 ```sh
-node tools/pass.mjs physics bind/character.iki springs.mjs response
-node tools/pass.mjs animator response/character.iki acting.mjs performance
-node tools/review.mjs performance review-acting --reference reference.png --painting neutral.png
+bun tools/pass.mjs physics bind/character.iki springs.mjs response
+bun tools/pass.mjs animator response/character.iki acting.mjs performance
+bun tools/review.mjs performance review-acting --reference reference.png --painting neutral.png
 ```
 
 Use the actual paths. If the input lives alone in inputs/, append the director’s finish.json path to the pass command. Each maker runs review on their own fresh folder, with the same crop and source. Put the new .iki first in evidence, then cite the module, plan, player, report and representative sheets. The next specialist inherits the selected model. Changes to the bind belong to the rigger. The reviewer can route a revision directly to the responsible specialist. Repeat downstream passes after a correction. Prior orders follow their stored role sequence.
@@ -55,15 +55,15 @@ New guided orders have `facial: true`. Give this artist a fresh session after an
 2. Export `perform(model)` in an editable module. Mutate expression parameter targets and facial keys in Rehearsal and Scene_ clips only. Use existing gaze, lid, brow, cheek and mouth controls. Keep expression names, body and head timing, artwork, rig, springs and gesture clips intact. Use increasing key times, legal ranges and neutral endpoints. Preserve lip sync and paired blinks. Inspect the new player against the input at matching times.
 
 ```sh
-node tools/pass.mjs facial performance/character.iki face.mjs polished
-node tools/review.mjs polished review-face --reference reference.png --painting neutral.png
+bun tools/pass.mjs facial performance/character.iki face.mjs polished
+bun tools/review.mjs polished review-face --reference reference.png --painting neutral.png
 ```
 
 3. Before reveal the coordinator gives one to three fresh viewers only `review-face/reader/portraits.png` and `review-face/reader/vote.json`. Use a clean context without history, model, thumbnails, report or notes. Keep this local. If working alone, ask the client or coordinator to arrange the read. Never invent a vote. Each viewer picks from the alphabetized names for each numbered portrait. Repeats and ? are allowed. Record neutral separately as Rest. The sheet samples the first 16 presets at most. Check any remainder in the player.
 4. Collect all completed JSON votes first. Pass their paths together to score once. This writes locked-votes.json before scoring, then scores.json and a guided reply.json. Keep the files together. The reader folder contains no answer key. The surrounding work folder contains the report, so isolating the reader is essential.
 
 ```sh
-node tools/faces.mjs polished/character.iki review-face vote-1.json
+bun tools/faces.mjs polished/character.iki review-face vote-1.json
 ```
 
 5. Aim for 80% of the named expressions and exactly one correctly located Rest per reader. Review each missed pair at stream size. Correct weak cues within budget, render a fresh folder and ask a new reader. Preserve previous scores. Report unresolved misses to the client if the target remains out of reach. The desk flags a weak read and suggests a return to facial. Reading the sheet is required. The client still decides whether the acting works.
@@ -108,7 +108,7 @@ Keep finish.json with the plan and copy it into the exported take before review.
 }
 ```
 
-If a control needs a second driver for isolated testing, add a links array to finish.json. Each entry gives the input and output without Param, then increasing pairs. For example, `["EyeLOpen","InkL",[[0,0],[0.3,1],[1,1]]]` describes an auxiliary lash control. The report records all mappings. After adding finish.json, run `node tools/bundle.mjs take-02` to include those links in the embedded player's manual sliders too. The links apply to static review poses and this player only. Include the matching controls in the delivered motion. Verify the sliders and check any external player separately.
+If a control needs a second driver for isolated testing, add a links array to finish.json. Each entry gives the input and output without Param, then increasing pairs. For example, `["EyeLOpen","InkL",[[0,0],[0.3,1],[1,1]]]` describes an auxiliary lash control. The report records all mappings. After adding finish.json, run `bun tools/bundle.mjs take-02` to include those links in the embedded player's manual sliders too. The links apply to static review poses and this player only. Include the matching controls in the delivered motion. Verify the sliders and check any external player separately.
 
 ## 2. Layer artist, retouch artist and art reviewer
 
@@ -130,7 +130,7 @@ For a redraw, inspect the crown and the most distinctive repeated detail in the 
 Use up to ten small named crops in finish.json. For an illustration placed at the origin at its original size on the same size canvas, omit the last argument. Otherwise include the same placement as the rig review. Use a fresh output folder.
 
 ```sh
-node tools/retouch.mjs finish.json reference.png before.png after.png retouch-01 144,8,896,2048
+bun tools/retouch.mjs finish.json reference.png before.png after.png retouch-01 144,8,896,2048
 ```
 
 Each sheet shows the original, previous painting and revised painting at 1× and 3× on white. Choose integer crops up to 512 × 512. The count measures changed pixels between the paintings. Judge the shapes against the original yourself. A large change can still be a regression. If a requested correction shows zero change, check the owning layer and what covers it. Inspect hidden paint on its own.
@@ -145,8 +145,8 @@ For guided redraws marked `retouch` in commission.json, assign the following wor
 4. Export a **fresh** layer file. Use the two stack files for the guided comparison, replacing these paths with the actual ones. The optional final argument gives the placement of the reference on a padded canvas.
 
 ```sh
-node tools/layers.mjs revised.png revised-layers revised.layers.json
-node tools/retouch.mjs finish.json reference.png initial.layers.json revised.layers.json retouch-01
+bun tools/layers.mjs revised.png revised-layers revised.layers.json
+bun tools/retouch.mjs finish.json reference.png initial.layers.json revised.layers.json retouch-01
 ```
 
 5. Inspect the reference, before and after on each sheet. The generated reply.json records which files were compared. Edit its notes with concrete observations, layer changes, remaining defects and elapsed time. Explain any unchanged areas. Keep the proof and first two paths intact. Append the editable source and neutral PNG to evidence. Deliver this reply. The comparison verifies the inputs, while the reviewer judges likeness.
@@ -157,7 +157,7 @@ node tools/retouch.mjs finish.json reference.png initial.layers.json revised.lay
 
 ### Refine linework on the approved take
 
-Carry the selected drawing through to the bind. If a line looks soft at rest, compare the neutral painting with the native export on 00-ink. The shared exporter leaves a transparent gutter and maps full pixel edges. On an older take, try `npm run refine -- take/character.iki --align control` to isolate sampling. For a redraw with the same registration, substitute the revised layer folder or .layers.json for `--align` and choose a fresh destination. Keep the matching finish.json beside the input. README.md describes optional lash ink, join intervals and everyday pitch keys.
+Carry the selected drawing through to the bind. If a line looks soft at rest, compare the neutral painting with the native export on 00-ink. The shared exporter leaves a transparent gutter and maps full pixel edges. On an older take, try `bun run refine take/character.iki --align control` to isolate sampling. For a redraw with the same registration, substitute the revised layer folder or .layers.json for `--align` and choose a fresh destination. Keep the matching finish.json beside the input. README.md describes optional lash ink, join intervals and everyday pitch keys.
 
 Inspect the actual playback. Match camera, character left and right, tilt direction, timestamps and solver state. Compare 02-lids near closure and smiling, 03-nod for jaw travel against the collar, then the full scene through a reversal. `report.ink.sameRig` checks embedded motion and geometry against a previous review. Record missing or remapped controls separately. A revised bind continues through the assigned specialist passes.
 
@@ -227,7 +227,7 @@ scene.gaze is optional with scene.contact. It gives horizontal and vertical targ
 3. In playback.html switch to **Standard exercise** and **Reverse and settle**. The two panels share primary controls at every timestamp. Start at full size, then isolate an attachment and fabric. Mark a fixed root and free end on each. Record when the root stops, what keeps moving and when it settles. Watch a pleat or hem separately from moving jewelry. Fixed pixel thresholds and active spring counts cannot decide whether the motion reads.
 4. Check **16-cloth** when applicable. Inspect report.floor for sole changes across 101 scene samples. A moving shadow or occluder may also change those pixels. Check report.performance for paired and one-sided closures, contact-window ranges and the largest loop differences. These are diagnostics. Verify the eyelids, gaze and floor in the actual render.
 
-Run `npm run review -- take-02 check-02 --reference reference.png --painting painting.png` with a fresh output path. If the original has added margins, supply its registered placement via `--crop x,y,width,height`. Check the registration before interpreting differences. Inspect sheets 10–13 for head volume, partial and closed lids, hand contact and ink. Use 08 for the separate on/off reversal. Watch the whole player at normal speed, then scrub. Check report.json for the clip used, missing controls, still channels, resets, clipping, settling and duplicate keys. A still channel needs a test with its intended driver.
+Run `bun run review take-02 check-02 --reference reference.png --painting painting.png` with a fresh output path. If the original has added margins, supply its registered placement via `--crop x,y,width,height`. Check the registration before interpreting differences. Inspect sheets 10–13 for head volume, partial and closed lids, hand contact and ink. Use 08 for the separate on/off reversal. Watch the whole player at normal speed, then scrub. Check report.json for the clip used, missing controls, still channels, resets, clipping, settling and duplicate keys. A still channel needs a test with its intended driver.
 
 Report the affected side, pose or time, evidence path, and the retest. Return paint gaps to the artist, binding faults to the rigger, and simulation or acting faults to their assigned maker. A passing geometry test alone cannot approve anatomy. Reopen the delivered file. List any remaining defects, untested poses, and the difference between live simulation and baked motion.
 

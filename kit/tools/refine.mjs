@@ -11,7 +11,7 @@ import { pack } from './bundle.mjs'
 const [file, input, out, ...extra] = process.argv.slice(2)
 if (!out || extra.length)
   throw Error(
-    'Usage: npm run refine -- take/character.iki <layers | art.layers.json | --align> new-take'
+    'Usage: bun run refine take/character.iki <layers | art.layers.json | --align> new-take'
   )
 if (fs.existsSync(out)) throw Error('Choose a fresh take folder.')
 const source = fs.readFileSync(file, 'utf8'),

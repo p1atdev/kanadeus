@@ -950,6 +950,12 @@ dialog:has(.retouchProof) {
     padding-block: 7px;
   }
 }
+@media (min-width: 801px) and (max-height: 600px) {
+  /* Leave room for Review when the heading and help link would wrap. */
+  #rail #commission h1 {
+    font-size: 26px;
+  }
+}
 @media (max-width: 1060px) {
   #tagline {
     display: none;
@@ -1392,6 +1398,9 @@ dialog:has(.retouchProof) {
 #checkpoint select { flex: 1 1 190px; width: 0 }
 #review.guided.receiving #reviewTools { order: 2 }
 #review.previewing #checkpoint, #review.previewing #log { display: none }
+#note {
+  scroll-margin-block: 4px;
+}
 #note::placeholder {
   color: var(--muted);
 }

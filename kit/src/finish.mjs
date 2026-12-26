@@ -39,7 +39,7 @@ export function finish(c, role) {
     retoucher:
       retouch +
       (c.retouch
-        ? ' Export a new .layers.json with tools/layers.mjs. Run node tools/retouch.mjs finish.json reference.png before.layers.json after.layers.json proof-01 using the actual paths and a fresh folder. Append x,y,w,h for a registered placement. Inspect the sheets and complete proof-01/reply.json. Stop before rigging.'
+        ? ' Export a new .layers.json with tools/layers.mjs. Run bun tools/retouch.mjs finish.json reference.png before.layers.json after.layers.json proof-01 using the actual paths and a fresh folder. Append x,y,w,h for a registered placement. Inspect the sheets and complete proof-01/reply.json. Stop before rigging.'
         : ' Save both stacks and the comparison sheets.'),
     artReview:
       (c.artwork === 'cutout'
@@ -54,21 +54,21 @@ export function finish(c, role) {
       depth +
       ' ' +
       arms +
-      ' Run npm run review with the reference, painting and registration. On correction add --previous and prove the targeted render changed. ' +
+      ' Run bun run review with the reference, painting and registration. On correction add --previous and prove the targeted render changed. ' +
       (c.specialists
         ? 'Deliver a playable bind, matching finish.json, expression controls and separate secondary bindings for roots, tips, clothing and jewellery where visible. List IDs, ranges and anchors. Leave client acting and tuning to the next agents. The standard exercise is expected at this stage.'
         : performance +
           ' Export scene(t) from the rig module or supply a ten-second Rehearsal. Keep spring outputs free of keys. ' +
           springs),
     physics:
-      'Use node tools/pass.mjs physics input.iki springs.mjs new-take [finish.json]. Export tune(model). Edit only physics and physicsChains. Check 21-nod, 22-shift and reversal. Name at least two visible materials where possible. Measure lag and settling and check attachment drift against the input. Run tools/review.mjs. The standard exercise is expected before the animator. ' +
+      'Use bun tools/pass.mjs physics input.iki springs.mjs new-take [finish.json]. Export tune(model). Edit only physics and physicsChains. Check 21-nod, 22-shift and reversal. Name at least two visible materials where possible. Measure lag and settling and check attachment drift against the input. Run tools/review.mjs. The standard exercise is expected before the animator. ' +
       springs,
     animator:
-      'Use node tools/pass.mjs animator input.iki acting.mjs new-take [finish.json]. Export scene(t) and optional repertoire. Key primary controls only. Keep the existing bind, solver and presets. ' +
+      'Use bun tools/pass.mjs animator input.iki acting.mjs new-take [finish.json]. Export scene(t) and optional repertoire. Key primary controls only. Keep the existing bind, solver and presets. ' +
       performance +
       ' Run tools/review.mjs on this new take and inspect it at speed and stream size. Name the beats, what changed, and any hard limits.',
     facial:
-      'Use node tools/pass.mjs facial input.iki face.mjs new-take [finish.json]. Export perform(model). Preserve the drawing, bind, solver, body, gestures and scene timing. Polish the named expressions and facial keys in Rehearsal and Scene_ clips. Run node tools/review.mjs new-take review-face with the usual reference and painting. Give the coordinator only review-face/reader/ for a fresh blind read. Collect the completed votes before reveal. Run node tools/faces.mjs new-take/character.iki review-face vote.json. Follow the facial section of FINISH.md. ' +
+      'Use bun tools/pass.mjs facial input.iki face.mjs new-take [finish.json]. Export perform(model). Preserve the drawing, bind, solver, body, gestures and scene timing. Polish the named expressions and facial keys in Rehearsal and Scene_ clips. Run bun tools/review.mjs new-take review-face with the usual reference and painting. Give the coordinator only review-face/reader/ for a fresh blind read. Collect the completed votes before reveal. Run bun tools/faces.mjs new-take/character.iki review-face vote.json. Follow the facial section of FINISH.md. ' +
       performance,
     motionReview:
       performance +
@@ -128,7 +128,7 @@ export function finish(c, role) {
     artReview:
       'Check the joins with neighboring locks hidden, then compare line pressure and silhouette with the full stack visible.',
     rigger:
-      'Compare 00-ink against the neutral painting before retouching. README.md covers joins, pitch and npm run refine for an ink-only revision of a fitted take.',
+      'Compare 00-ink against the neutral painting before retouching. README.md covers joins, pitch and bun run refine for an ink-only revision of a fitted take.',
     physics:
       'Check root drift, split seams and clipped tips through the reversal against the same input without springs.',
     animator:
@@ -171,7 +171,7 @@ export function finish(c, role) {
     facial:
       'Give each emotion two independent visible cues at viewing size. Test rest versus smile, curiosity versus doubt and relief versus shyness. Aim for 80% plus unambiguous rest. Correct misses within budget, then use a new shuffled sheet and fresh reader. Record unresolved pairs honestly.',
     motionReview:
-      'Start node tools/watch.mjs REVIEW-DIR FRESH-FOLDER 1 early for two loops on the visible panel. Inspect loops.png. A blank or frozen capture proves nothing. ' +
+      'Start bun tools/watch.mjs REVIEW-DIR FRESH-FOLDER 1 early for two loops on the visible panel. Inspect loops.png. A blank or frozen capture proves nothing. ' +
       (c.facial
         ? 'Check the locked blind reads and missed pairs against the moving face. Send unresolved expression faults back to facial.'
         : 'Guess rest and name the faces on 17 before the key. Record correct count and confused pairs. Aim for 8 of 10 plus rest.') +

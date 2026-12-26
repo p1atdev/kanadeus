@@ -11,7 +11,7 @@ import { authorScene, authorRepertoire, physicsCheck } from '../src/dynamics.js'
 const [role, file, source, out, plan] = process.argv.slice(2)
 if (!['physics', 'animator', 'facial'].includes(role) || !file?.endsWith('.iki') || !source || !out)
   throw Error(
-    'node tools/pass.mjs physics|animator|facial input.iki module.mjs new-folder [finish.json]'
+    'bun tools/pass.mjs physics|animator|facial input.iki module.mjs new-folder [finish.json]'
   )
 if (fs.existsSync(out)) throw Error('Choose a fresh take folder.')
 const input = readRig(file),

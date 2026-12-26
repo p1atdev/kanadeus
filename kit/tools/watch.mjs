@@ -8,7 +8,7 @@ import fs from 'node:fs'
 
 const [dir, out, scene = '1'] = process.argv.slice(2)
 if (!dir || !out || !/^\d+$/.test(scene) || Number(scene) < 1)
-  throw Error('Usage: node tools/watch.mjs review-dir fresh-folder [scene-number]')
+  throw Error('Usage: bun tools/watch.mjs review-dir fresh-folder [scene-number]')
 const html = path.resolve(dir, 'playback.html')
 const hash = createHash('sha256').update(fs.readFileSync(html)).digest('hex')
 if (fs.existsSync(out)) throw Error('Choose a fresh evidence folder.')

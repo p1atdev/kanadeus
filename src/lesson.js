@@ -83,7 +83,7 @@ export function welcome(media, library, setup) {
       'Your turn',
       library
         ? 'Keep the launcher open. For your first commission, try Artist self-review. Prepare a brief, choose Copy request and paste it in your agent chat. Review the drawing and moving rig in your PC library.'
-        : 'You’ll need Node.js 24 and a coding agent. For your first commission, try Artist self-review. Extract the ZIP and open its folder in your agent. Choose Copy agent request, paste it in chat, then import the drawing and moving rig.',
+        : 'You’ll need Bun 1.4.2 and a coding agent. For your first commission, try Artist self-review. Extract the ZIP and open its folder in your agent. Choose Copy agent request, paste it in chat, then import the drawing and moving rig.',
       'Choose illustration',
     ],
   ]

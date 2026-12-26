@@ -35,7 +35,7 @@ export function showInventory(take, order) {
           modal(
             'Request a layered painting',
             'Ask the artist to return the .layers.json file from the kit. Import it as a new painting before your decision. It includes the neutral image and each separate painted layer.',
-            tag('code', 'node tools/layers.mjs painting.png layers take-01.layers.json')
+            tag('code', 'bun tools/layers.mjs painting.png layers take-01.layers.json')
           ),
         'link'
       )

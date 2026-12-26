@@ -1,10 +1,10 @@
-// npm run review -- take-01 check-01 [--reference art.png] [--painting still.png] [--crop x,y,w,h] [--previous check-00]
+// bun run review take-01 check-01 [--reference art.png] [--painting still.png] [--crop x,y,w,h] [--previous check-00]
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { parseArgs } from 'node:util'
-import { build } from 'esbuild'
+import { browserScript } from './browser.mjs'
 import { chromium } from 'playwright-core'
 import { physicsCheck } from '../src/dynamics.js'
 import { checkInk } from './ink-check.mjs'
@@ -22,7 +22,7 @@ const { positionals: args, values: opts } = parseArgs({
 const [take, out] = args
 if (!take || !out || args.length !== 2)
   throw Error(
-    'Usage: npm run review -- take-01 check-01 [--reference art.png] [--painting still.png] [--crop x,y,w,h] [--previous check-00]'
+    'Usage: bun run review take-01 check-01 [--reference art.png] [--painting still.png] [--crop x,y,w,h] [--previous check-00]'
   )
 if (fs.existsSync(out)) throw Error('Choose a new review folder. Previous checks are kept intact.')
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -101,14 +101,7 @@ const finishFile = path.join(take, 'finish.json')
 const finishConfig = fs.existsSync(finishFile) ? JSON.parse(fs.readFileSync(finishFile, 'utf8')) : {}
 const finishSheets = inspect(parsed, finishConfig, poses)
 poses.return = {}
-const { outputFiles } = await build({
-  entryPoints: [path.join(here, '../src/review-player.js')],
-  bundle: true,
-  write: false,
-  platform: 'browser',
-  format: 'iife',
-  target: 'es2022',
-})
+const script = await browserScript(path.join(here, '../src/review-player.js'))
 let browser
 for (const option of process.env.KANADEUS_BROWSER
   ? [{ executablePath: process.env.KANADEUS_BROWSER }]
@@ -177,7 +170,7 @@ try {
   await page.setContent(
     '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; img-src blob: data:; connect-src data:"><body></body>'
   )
-  await page.addScriptTag({ content: outputFiles[0].text })
+  await page.addScriptTag({ content: script })
   Object.assign(report, await page.evaluate((data) => window.openRig(data), source))
   if (
     crop &&

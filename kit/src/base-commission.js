@@ -94,7 +94,7 @@ export function request(settings) {
     assignment(c),
     'Artwork policy for the team. ' +
       (c.artwork === 'cutout'
-        ? 'Keep original pixels. Visible samples have one owner each at their exact coordinates. Only missing surfaces for movement may be drawn. Keep the background separate. CUTOUT.md covers the npm run cutout check and the --cutout build.'
+        ? 'Keep original pixels. Visible samples have one owner each at their exact coordinates. Only missing surfaces for movement may be drawn. Keep the background separate. CUTOUT.md covers the bun run cutout check and the --cutout build.'
         : 'Redraw from scratch in editable layers. The artist authors contours, line weight, color, light and details. Match the reference closely. Never copy source pixels into the artwork.'),
     (c.workflow === 'studio'
       ? 'The following checkpoint is the brief for this step. The client owns commission.json. Use the checkpoint from the requested update folder when one is named. The root copy can show an earlier step. Verify the job and artwork before building. Never overwrite prior handoffs.'

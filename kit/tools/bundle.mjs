@@ -1,26 +1,17 @@
 import { poseLinks } from '../src/links.js'
-import { build } from 'esbuild'
+import { browserScript } from './browser.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 const repo = fileURLToPath(new URL('../', import.meta.url))
 export async function pack(dir, modelText, title) {
-  const { outputFiles } = await build({
-    entryPoints: [path.join(repo, 'src/web.js')],
-    bundle: true,
-    write: false,
-    format: 'iife',
-    target: 'es2022',
-    platform: 'browser',
-    minify: true,
-    legalComments: 'inline',
-  })
+  const script = await browserScript(path.join(repo, 'src/web.js'))
   const html = fs.readFileSync(path.join(repo, 'src/page.html'), 'utf8')
   const file = path.join(dir, 'finish.json')
   const links = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')).links ?? []) : []
   poseLinks(JSON.parse(modelText), links)
   const js =
-    'const initial=' + JSON.stringify({ title, data: modelText, links }) + ';\n' + outputFiles[0].text
+    'const initial=' + JSON.stringify({ title, data: modelText, links }) + ';\n' + script
   const copyright = fs.readFileSync(path.join(repo, 'node_modules/@ikijs/engine/LICENSE'), 'utf8')
   const final =
     html.replace(

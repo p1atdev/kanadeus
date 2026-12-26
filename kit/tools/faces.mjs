@@ -11,7 +11,7 @@ const { args, order } = assignmentArgs('facial')
 const [file, out, ...inputs] = args
 if (!file?.endsWith('.iki') || !out || !inputs.length)
   throw Error(
-    'node tools/faces.mjs take/character.iki review-folder vote-1.json [vote-2.json] [vote-3.json]'
+    'bun tools/faces.mjs take/character.iki review-folder vote-1.json [vote-2.json] [vote-3.json]'
   )
 const model = readRig(file)
 const relative = (name) => path.relative(process.cwd(), name).split(path.sep).join('/')

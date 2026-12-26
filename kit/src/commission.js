@@ -89,7 +89,7 @@ export function request(settings, source, sheet) {
       : ''
   // The desk and the plain-text brief request the same importable files.
   const layers = (c.workflow === 'one-shot' || role === 'artist') &&
-    'Return a Kanadeus painting for inspection. Keep all editable sources. Run node tools/layers.mjs painting.png layers take-01.layers.json using your actual neutral proof, folder of registered PNGs and a fresh output name. Return that .layers.json as the painting. ' +
+    'Return a Kanadeus painting for inspection. Keep all editable sources. Run bun tools/layers.mjs painting.png layers take-01.layers.json using your actual neutral proof, folder of registered PNGs and a fresh output name. Return that .layers.json as the painting. ' +
       (c.workflow === 'one-shot' ? 'Also return the .iki rig.' : 'List it in the evidence and return the separate reply JSON.')
   return [base(c), pixelCheck, angleBrief(source, sheet), selected, model, finish(c, role), layers]
     .filter(Boolean)

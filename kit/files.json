@@ -27,6 +27,7 @@
   "src/web.js",
   "tools/audition.mjs",
   "tools/brief.mjs",
+  "tools/browser.mjs",
   "tools/bundle.mjs",
   "tools/cutout.mjs",
   "tools/face-proof.mjs",

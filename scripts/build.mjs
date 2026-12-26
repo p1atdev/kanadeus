@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
-import { build } from 'esbuild'
+import { browserScript } from '../kit/tools/browser.mjs'
 import { zipFiles } from '../src/handoff.js'
 
 process.chdir(path.resolve(import.meta.dirname, '..'))
@@ -17,10 +17,9 @@ fs.mkdirSync(output, { recursive: true })
 
 // Share the locked dependencies between the studio and exported work folders.
 const pkg = json('package.json')
-const lock = json('package-lock.json')
+const lock = Bun.JSONC.parse(read('bun.lock'))
 const identity = { name: 'kanadeus-kit', version: pkg.version }
-Object.assign(lock, identity)
-Object.assign(lock.packages[''], identity)
+lock.workspaces[''].name = identity.name
 const starter = {}
 for (const file of json('kit/files.json')) {
   assert.ok(/^[a-zA-Z0-9_./-]+$/.test(file) && !file.startsWith('/') && !file.includes('..'), file)
@@ -33,12 +32,13 @@ starter['package.json'] = pretty({
   license: pkg.license,
   private: true,
   type: 'module',
+  packageManager: pkg.packageManager,
   engines: pkg.engines,
   scripts: json('kit/scripts.json'),
   dependencies: pkg.dependencies,
   devDependencies: pkg.devDependencies,
 })
-starter['package-lock.json'] = pretty(lock)
+starter['bun.lock'] = pretty(lock)
 const notices = ['LICENSE', 'NOTICE', 'IKI-LICENSE.txt']
 for (const file of notices) starter[file] = read(file)
 
@@ -59,29 +59,15 @@ local['README.md'] = local['START.md'] + starter['README.md'].slice(starter['STA
 
 const data = (file, kind) => 'data:' + kind + ';base64,' + fs.readFileSync('media/' + file, 'base64')
 const lesson = { poster: data('portrait.jpg', 'image/jpeg'), film: data('lesson.mp4', 'video/mp4') }
-async function compile(input, platform, format, target) {
-  const result = await build({
-    ...input,
-    platform,
-    format,
-    target,
-    bundle: true,
-    write: false,
-    minify: true,
-    legalComments: 'inline',
-  })
-  return result.outputFiles[0].text
-}
-// Give the desktop executable its kit explicitly. Importing it for tests
-// exposes the same kit and server without opening a browser.
-const contents = `
- import {serve as listen, start} from './local/server.mjs'
- export const agentTools=${JSON.stringify(local)}
- export const serve=options=>listen(agentTools,options)
- await start(serve)
-`
-const server = await compile({ stdin: { contents, resolveDir: process.cwd() } }, 'node', 'esm', 'node24')
-const script = await compile({ entryPoints: ['src/studio.js'] }, 'browser', 'iife', 'es2022')
+fs.writeFileSync('dist/agent-tools.json', JSON.stringify(local))
+const { outputs } = await Bun.build({
+  entrypoints: ['local/start.mjs'],
+  target: 'bun',
+  minify: true,
+})
+assert.equal(outputs.length, 1)
+const server = await outputs[0].text()
+const script = await browserScript('src/studio.js')
 const embedded = JSON.stringify({ starter, lesson }).replaceAll('<', '\\u003c')
 let html = read('src/index.html')
 for (const [marker, body] of [

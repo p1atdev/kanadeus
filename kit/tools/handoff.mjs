@@ -6,7 +6,7 @@ import { handoff, nextStage, roles } from '../src/studio.js'
 
 const [reply, output, checkpoint] = process.argv.slice(2)
 if (!reply || !output || !output.endsWith('.json'))
-  throw Error('Use npm run handoff -- reply.json next.json [checkpoint.json]')
+  throw Error('Use bun run handoff reply.json next.json [checkpoint.json]')
 const job = settings(checkpoint)
 if (job.workflow !== 'studio') throw Error('Start a Studio job first.')
 const stat = fs.lstatSync(reply)

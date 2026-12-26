@@ -6,7 +6,7 @@ import { pngSize, checkBudget } from '../src/rig.js'
 
 const [proof, folder, out] = process.argv.slice(2)
 if (!proof || !folder || !out?.endsWith('.layers.json'))
-  throw Error('Usage: node tools/layers.mjs painting.png layers take-01.layers.json')
+  throw Error('Usage: bun tools/layers.mjs painting.png layers take-01.layers.json')
 const names = fs
   .readdirSync(folder, { withFileTypes: true })
   .filter((f) => f.isFile() && /\.png$/i.test(f.name))
