@@ -54,9 +54,9 @@ Read commission.json when present. A conversational request is enough. Honor the
 
 ## Build and inspect
 
-For original pixels use `bun run rig --cutout parts-01 take-01` and supply `take-01/painting.png` to review. For redraw build with `bun run rig --draw art-01.mjs take-01` or `bun run rig layers take-01`. Run only drawing modules you authored or verified. Follow START.md for setup. Install missing dependencies only with client approval. Keep the original artwork and each revision in separate paths.
+For original pixels use `kanadeus rig --cutout parts-01 take-01` and supply `take-01/painting.png` to review. For redraw build with `kanadeus rig --draw art-01.ts take-01` or `kanadeus rig layers take-01`. Run only drawing modules you authored or verified. Follow START.md for setup. Use the Kanadeus executable from the work folder for all built-in commands. Keep the original artwork and each revision in separate paths.
 
-Run `bun run review take-01 check-01 --reference reference.png --painting painting-01.png`. Omit unavailable inputs, explain why and never claim a comparison you could not make. For an extended illustration, use `--crop x,y,width,height` to compare just the region seen in the original. Reuse this rectangle between takes.
+Run `kanadeus review take-01 check-01 --reference reference.png --painting painting-01.png`. Omit unavailable inputs, explain why and never claim a comparison you could not make. For an extended illustration, use `--crop x,y,width,height` to compare just the region seen in the original. Reuse this rectangle between takes.
 
 Open the actual numbered sheets with your image viewer. Use the full frames for fine details. The renderer opens the saved model independently. A passing report cannot judge likeness.
 
@@ -70,7 +70,7 @@ Open the actual numbered sheets with your image viewer. Use the full frames for 
 
 Write findings before changing a take. Identify what works, the weakest visible defect, where it appears and what a fix should change. Start from an existing review for follow-up requests such as “something looks off.” Fix art at its source. For rig adjustments you may export `calibrate(model, report, order)` and change mesh keyforms or dependencies in place. Preserve working IDs, masks and unrelated motion. Never hide a failure with an overlay or disable a control to pass a test.
 
-Build into a new folder and run `bun run review take-02 check-02 --reference reference.png --painting painting-02.png --previous check-01`. Open the new sheets including **05**. Compare to the strongest take at identical inputs. Reject regressions. Follow the chosen allowance. Artist self-review allows at most two corrections, even with a time budget. Do the visual feedback loop yourself. For Check with me, submit your findings and wait for a new assignment before making changes.
+Build into a new folder and run `kanadeus review take-02 check-02 --reference reference.png --painting painting-02.png --previous check-01`. Open the new sheets including **05**. Compare to the strongest take at identical inputs. Reject regressions. Follow the chosen allowance. Artist self-review allows at most two corrections, even with a time budget. Do the visual feedback loop yourself. For Check with me, submit your findings and wait for a new assignment before making changes.
 
 Deliver the best player, model, editable drawing, layers, verdict and evidence. Report the target and actual counts, useful separations, remaining limitations and unverified checks. Distinguish what the painting proves from what moved correctly. Preserve private references, notes and review outputs outside public bundles.
 
@@ -83,4 +83,4 @@ Compare silhouette and light at viewing size before small details. For redraw re
 
 Use PRACTICE.md for the illustration sequence and framing priorities. In motion review, write your initial read from the numbered scenes and sheets 17–20 before opening the report. Compare pitch alone with weight shift alone. FINISH.md covers extra expressions, acting clips and the reveal.
 
-In guided work with specialists enabled, the rigger hands off a playable bind. The physics artist tunes secondary motion. The animator authors Rehearsal. With facial enabled, the facial performance artist polishes expression targets and face keys, then obtains a blind read through the coordinator. Give fresh readers only reader/ and collect votes before scoring with tools/faces.mjs. Use tools/pass.mjs and follow Dedicated motion passes in FINISH.md. Only the assigned agent works on each pass.
+In guided work with specialists enabled, the rigger hands off a playable bind. The physics artist tunes secondary motion. The animator authors Rehearsal. With facial enabled, the facial performance artist polishes expression targets and face keys, then obtains a blind read through the coordinator. Give fresh readers only reader/ and collect votes before scoring with kanadeus faces. Use kanadeus pass and follow Dedicated motion passes in FINISH.md. Only the assigned agent works on each pass.

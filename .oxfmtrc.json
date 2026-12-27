@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 105,
+  "trailingComma": "es5",
+  "ignorePatterns": [
+    "dist/**",
+    "library/**",
+    "checks/**",
+    "orders/**",
+    "commissions/**",
+    "**/*.md",
+    "**/*.html",
+    "**/*.css",
+    "**/*.yaml",
+    "bun.lock"
+  ]
+}

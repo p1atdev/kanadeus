@@ -30,11 +30,11 @@ With dedicated passes, stop at a playable bind. Expose free-tip and accessory pa
 
 ### 4b. Physics artist · physics
 
-Start from the chosen bind. Tune independent delays from anchored root to free tip. Inspect the same nod, shift and reversal with simulation on and off. Record peak, lag, settling, drift and any missing binding. Save a new take using tools/pass.mjs. See FINISH.md.
+Start from the chosen bind. Tune independent delays from anchored root to free tip. Inspect the same nod, shift and reversal with simulation on and off. Record peak, lag, settling, drift and any missing binding. Save a new take using kanadeus pass. See FINISH.md.
 
 ### 4c. Animator · animator
 
-Use the approved physics file. Direct a change of thought and a held reaction in the character’s own timing. Export Rehearsal and contrasting studies with tools/pass.mjs. Leave geometry and solver values intact. Record the times to judge.
+Use the approved physics file. Direct a change of thought and a held reaction in the character’s own timing. Export Rehearsal and contrasting studies with kanadeus pass. Leave geometry and solver values intact. Record the times to judge.
 
 ### 4d. Facial performance artist · facial
 

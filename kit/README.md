@@ -1,13 +1,13 @@
 # Your Kanadeus commission
 
-This folder contains the Kanadeus tools and your commission. Keep it together and private. Each new character gets a fresh folder.
+This folder contains your commission and drawing helpers. Keep it together and private. Each new character gets a fresh folder.
 
 **Before sharing this folder**, check that you have permission to adapt the illustration and send it to your chosen agent. It may contain the original, notes and review images. Check the provider’s data settings and costs. Agree on AI use and credit with the artist or client.
 
 **Redraw** uses the illustration as a reference for a new painting. Build editable layers from scratch, including hidden surfaces. Tell the client where details or motion differ. **Keep pixels** is experimental. Preserve existing visible pixels, draw missing areas and check for seams. Report what you actually tested and keep earlier takes.
 
-1. Have Bun 1.4.2 and Chrome or Edge on your PC. Open the folder containing `brief.txt` in your own coding agent, such as Codex or Claude Code. Downloading the kit starts no job.
-2. Choose **Copy agent request** in Kanadeus and paste it into your agent chat. Your agent can install the tools with your approval. If you prefer manual setup, run `bun install --frozen-lockfile --ignore-scripts` once in this folder before pasting the request. Both methods need internet access for the first install. The time target covers the whole commission. Your provider controls billing.
+1. Keep the Kanadeus executable and Chrome or Edge on your PC. Open the folder containing `brief.txt` in your own coding agent, such as Codex or Claude Code. Downloading the kit starts no job.
+2. Choose **Copy agent request** in Kanadeus and paste it into your agent chat. Run commands from the work folder. If kanadeus is outside PATH, give your agent the full path to the executable. The time target covers the whole commission. Your provider controls billing.
 
 ## Artist self-review · recommended for beginners
 
@@ -17,11 +17,11 @@ For a change, pause on the detail, pin it, write a note and choose **Keep note**
 
 ## Check with me · guided steps only
 
-Import the drawing or rig before loading the agent’s JSON reply. You can make review decisions yourself. Extract each new brief into this folder and paste its request into the agent chat. Each brief has a separate folder under `updates`. The tools only need installing once. In an update, keep working at the kit root and pass `--update updates/<id>` before the arguments for `brief.mjs`, `rig.mjs`, `retouch.mjs` and `faces.mjs`. Use the exact folder in the copied request. Preview it with `bun run agent:preview --update updates/<id>`. Leave the original checkpoint intact.
+Import the drawing or rig before loading the agent’s JSON reply. You can make review decisions yourself. Extract each new brief into this folder and paste its request into the agent chat. Each brief has a separate folder under `updates`. In an update, keep working at the kit root and pass `--update updates/<id>` before the arguments for `kanadeus brief`, `kanadeus rig`, `kanadeus retouch` and `kanadeus faces`. Use the exact folder in the copied request. Preview it with `kanadeus brief --update updates/<id>`. Leave the original checkpoint intact.
 
 ## For the artist
 
-Keep the editable artwork and working files here. To deliver a reviewable painting, use `bun tools/layers.mjs painting.png layers take-01.layers.json` with the actual proof and directory of registered RGB or RGBA layer PNGs. This writes a new review file with the painting, cropped PNGs and their original positions. Use a fresh name per take. For a cutout use the finished registered layers including the hidden continuations. Send the .layers.json file as the painting. The client can inspect it without loading the source into a drawing program.
+Keep the editable artwork and working files here. To deliver a reviewable painting, use `kanadeus layers painting.png layers take-01.layers.json` with the actual proof and directory of registered RGB or RGBA layer PNGs. This writes a new review file with the painting, cropped PNGs and their original positions. Use a fresh name per take. For a cutout use the finished registered layers including the hidden continuations. Send the .layers.json file as the painting. The client can inspect it without loading the source into a drawing program.
 
 For guided work keep the reply JSON separate. Name the actual painting or rig file in the evidence. Read RUN.md for the scope and STUDIO.md for the role.
 
@@ -38,11 +38,11 @@ In a guided commission the .iki passes from rigger to physics artist to animator
 
 The skill asks an agent with vision to compare the export with the reference, inspect controls in isolation, repair the biggest visible errors and retest. It first compares the independent layered painting with the reference, then checks whether the exported model holds that likeness. It can revise within the chosen allowance. Ask for a single untouched attempt if you want a baseline. If a revision is worse the agent should keep the stronger take.
 
-The review command needs Bun 1.4.2, the dependencies from the build instructions below, and local Chrome or Edge with WebGL2. Set KANADEUS_BROWSER to an executable path for another Chromium installation. Run from the kit folder with a new review directory each time.
+The review command needs local Chrome or Edge with WebGL2. Set KANADEUS_BROWSER to an executable path for another Chromium installation. Run from the kit folder with a new review directory each time.
 
 ```sh
-bun run review take-01 check-01 --reference reference.png --painting painting-01.png
-bun run review take-02 check-02 --reference reference.png --painting painting-02.png --previous check-01
+kanadeus review take-01 check-01 --reference reference.png --painting painting-01.png
+kanadeus review take-02 check-02 --reference reference.png --painting painting-02.png --previous check-01
 ```
 
 Each take needs a self-contained .iki file. The builder also provides inspection.json with feature bounds. Supply an independently drawn neutral composite at the model canvas dimensions. Omit --painting if unavailable and omit --reference for text-only characters. If a drawing adds padding, supply the original rectangle with `--crop x,y,width,height` in model pixels. The crop applies to the likeness check.
@@ -113,8 +113,8 @@ The two pieces share a deformer. In registered canvas pixels the continuation ke
 For a redraw with a performance worth keeping, refine a copy in a fresh directory. Pass registered PNGs for just the changed layers, a full registered folder, or a Kanadeus `.layers.json` stack. Use the approved take's matching inspection.json when available. For a sampling control on an older rig, substitute `--align` for the layer folder.
 
 ```sh
-bun run refine take-01/character.iki revised-layers take-02
-bun run review take-02 check-02 --painting revised-neutral.png --previous check-01
+kanadeus refine take-01/character.iki revised-layers take-02
+kanadeus review take-02 check-02 --painting revised-neutral.png --previous check-01
 ```
 
 The tool repacks the textures, keeps unedited parts and verifies the fitted geometry, controls, physics and motion. It carries a neighboring finish.json into the new take. It reports any cropped fringe below 8/255 opacity. Rebind if solid strokes extend beyond the fit. Original-pixel jobs can use the sampling control and the verified cutout workflow.
@@ -125,24 +125,18 @@ Use a flattened **neutral** painting at the model's original registration, inclu
 
 ## Build locally
 
-Tested with Bun 1.4.2. From the kit folder, install once.
+Run the Kanadeus executable from this folder. Choose one of these commands per take.
 
 ```sh
-bun install --frozen-lockfile --ignore-scripts
-```
-
-Choose one of these commands per take.
-
-```sh
-bun run rig layers take-01
-bun run rig --draw drawing.mjs take-02
+kanadeus rig layers take-01
+kanadeus rig --draw drawing.ts take-02
 ```
 
 To use your own file in the last command, write a local module that exports `paint(createCanvas, Path2D, order)` and returns an object keyed by PNG filename, with one canvas per value. For large sets you can return a zero-argument function per file that draws its canvas on demand. The optional third argument contains your commission settings. Only run trusted modules since they execute as local JavaScript. Omit the output folder to pick the next unused take number.
 
 
 
-Each build writes index.html, an .iki model with an embedded PNG, atlas.png and inspection.json. Drawing runs also export the registered layers. Existing takes are protected. To rebuild **only** a take's HTML player after editing the viewer, use `bun run build take-01`.
+Each build writes index.html, an .iki model with an embedded PNG, atlas.png and inspection.json. Drawing runs also export the registered layers. Existing takes are protected. To rebuild **only** a take's HTML player with this version of the viewer, use `kanadeus build take-01`.
 
 ## Sharing your work
 

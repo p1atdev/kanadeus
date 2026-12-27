@@ -8,10 +8,10 @@ TRY THE OFFLINE LESSON
    notes to compare the takes. No account or agent needed.
 
 BRING YOUR OWN PNG
-Install Bun 1.4.2 or later from https://bun.com/ for the local
-library and agent tools. You also need a coding agent
-that can see images, edit files and run commands on your PC.
-The first install can require internet access.
+Keep kanadeus.exe available to the coding agent. It includes the local
+library and the tools for drawing, rigging and review. Run commands in
+the work folder. If the executable is outside PATH, give the agent its
+full path. Only run drawing and motion modules you trust.
 
 Use art you can adapt and share. Agree on AI use and credit with the
 artist or client. Your agent can send files to its provider. Check
@@ -65,4 +65,4 @@ Lost connection? Restart the launcher and refresh the tab.
 Withdrew a request? Stop your agent in chat too.
 
 Kanadeus by Linaqruf. See LICENSE and NOTICE for the studio,
-IKI-LICENSE.txt for Iki and ARTWORK.md for Kanade and her lesson.
+IKI-LICENSE.txt for Iki, THIRD-PARTY.txt for dependencies and ARTWORK.md for Kanade and her lesson.
