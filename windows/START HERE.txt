@@ -1,68 +1,68 @@
 Kanadeus v0.1 beta for Windows
+==============================
 
-TRY THE OFFLINE LESSON
-1. Extract the ZIP into a folder you can write to.
-2. Open Studio.html in Chrome or Edge. Choose Learn with Kanade,
-   then Play first take.
-3. After the knocks, pin an ear. Choose Keep note, then Return with
-   notes to compare the takes. No account or agent needed.
+TRY THE OFFLINE LESSON (NO ACCOUNT OR AGENT NEEDED)
+1. Extract this ZIP into a folder you can write to.
+2. Open Studio.html in Chrome or Edge.
+3. Choose "Learn with Kanade", then "Play first take".
+4. After the knocks, pause and pin an ear on her beret. Choose
+   "Keep note", then "Return with notes" to compare both takes.
 
-BRING YOUR OWN PNG
-Keep kanadeus.exe available to the coding agent. It includes the local
-library and the tools for drawing, rigging and review. Run commands in
-the work folder. If the executable is outside PATH, give the agent its
-full path. Only run drawing and motion modules you trust.
+BEFORE USING YOUR OWN PNG
+- Keep kanadeus.exe available to your coding agent (it bundles the
+  local library and all drawing, rigging, and review tools). Run tool
+  commands from the work folder; if kanadeus.exe is not on PATH, give
+  the agent its full path. Only run drawing/motion modules you trust.
+- Make sure you have rights to adapt and share the artwork, and agree
+  on AI use and credits with the artist or client.
+- Your agent may send files to its provider. Check privacy settings
+  and fees. The studio's time target does not cap API charges.
+- Beta limits: exports Iki models (.iki) only (no Cubism or VTube
+  Studio export). Large turns or new hand poses may need another
+  reference.
 
-Use art you can adapt and share. Agree on AI use and credit with the
-artist or client. Your agent can send files to its provider. Check
-privacy settings and fees. The time target does not cap charges.
+1. CHOOSE A WORKSPACE
+  Start Kanadeus.cmd   PC library (recommended). Automatically collects
+                       previews, drawings, and rigs. Keep the launcher
+                       terminal open. (Closed the browser tab? Run the
+                       launcher again or reopen the URL shown there.)
+  Studio.html          Offline ZIP workflow. Download briefs and import
+                       each drawing and rig manually.
 
-Choose a workspace before you load your PNG.
+2. START YOUR FIRST COMMISSION
+1. Load a PNG. Describe one movement and one detail to keep.
+2. Start with "Artist self-review" and "Match illustration".
+   ("Redraw" paints new layers from scratch, so details can change.)
+3. Choose "Prepare brief" and follow the steps for your workspace
+   (open "Setup guide" if you need help).
+4. Paste the copied request into your coding agent chat.
+   - PC library: Agent time counts from start to pause/finish. Open
+     shared previews to compare with your PNG. To stop work or charges,
+     stop the agent in chat ("Stop waiting" only clears the desk).
+   - Studio.html: Import the finished .layers.json and .iki via
+     "Import take".
 
-  Studio.html            Import each drawing and rig yourself.
-  Start Kanadeus.cmd     The PC library collects them for you.
-                         Keep the launcher open.
-                         Closed the browser tab? Start the launcher
-                         again or use the address in the first window.
-
-YOUR FIRST COMMISSION
-1. Choose a PNG. Describe one movement and one detail to keep.
-2. Start with Artist self-review and Match illustration. Redraw
-   paints new layers from scratch. Details can change.
-3. Choose Prepare brief. Follow the steps in your workspace.
-   Open Setup guide if you need help.
-4. Give the request to your agent. In the PC library, open a
-   preview to compare the work with your PNG. Previews appear
-   when the agent shares them. In Studio.html, import the take.
-   The PC clock counts time from agent start to pause or finish.
-   Agent time shows elapsed / target. To stop work or charges,
-   stop the agent in chat. Stop waiting only withdraws the request.
-
-REVIEW AND SAVE
-Choose Inspect rig to try a motion or pose the character with sliders.
-Back to desk restores your review. At rest, supported rigs blink,
-breathe and follow your cursor across the green stage. With reduced
-motion enabled, choose Idle motion to start.
-
-With Check with me, approve the drawing before rigging and the
-motion before delivery. Choose Request changes to leave feedback.
-
-Watch the moving rig. For changes, pause, pin a detail and choose
-Keep note. Choose Return with notes and give your agent the new
-request in the same work folder.
-
-Happy with the rig? Choose Accept & finish, then Export project.
-Save project file downloads your .kanadeus review. Back up the editable
-work folder separately. Choose New commission to start again or
-Reopen review to revisit the rig.
-
-The beta exports Iki models (.iki). It cannot export Cubism or
-VTube Studio models.
+3. REVIEW, INSPECT, AND SAVE
+- Pin notes: Pause on a frame, pin a detail, and choose "Keep note",
+  then "Return with notes". Give the new request to your agent in the
+  same work folder.
+- Guided review ("Check with me"): Approve the drawing before rigging
+  and the motion before delivery, or choose "Request changes".
+- Idle & Inspect rig: Supported rigs blink, breathe, and follow your
+  cursor at rest (with reduced motion enabled, click "Idle motion").
+  Choose "Inspect rig" to test expressions and poses with sliders;
+  "Back to desk" restores your review without editing the rig.
+- Finish & save: When happy, choose "Accept & finish", then
+  "Export project" or "New commission" (or "Reopen review" later).
+  "Save project file" downloads a portable .kanadeus review. Back up
+  your editable work folder separately.
 
 TROUBLESHOOTING
-Browser stayed closed? Copy the address from the launcher.
-Lost connection? Restart the launcher and refresh the tab.
-Withdrew a request? Stop your agent in chat too.
+- Browser stayed closed? Copy the URL printed in the launcher window.
+- Lost connection? Restart Start Kanadeus.cmd and refresh the tab.
+- Withdrew a request? Stop your coding agent in chat too.
+- Port 4317 in use? Set KANADEUS_PORT to a free port before starting.
 
 Kanadeus by Linaqruf. See LICENSE and NOTICE for the studio,
-IKI-LICENSE.txt for Iki, THIRD-PARTY.txt for dependencies and ARTWORK.md for Kanade and her lesson.
+IKI-LICENSE.txt for Iki, THIRD-PARTY.txt for dependencies, and
+ARTWORK.md for Kanade and her lesson.

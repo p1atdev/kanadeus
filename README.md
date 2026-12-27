@@ -3,104 +3,120 @@
   <img src="docs/welcome.gif" width="1200" alt="Kanadeus. Just as you drew her. Then she blinks. Kanade tips her green beret and winks.">
 </picture>
 
+<p align="right">English | <a href="README.ja.md">日本語</a></p>
+
 > **Hi, I’m Kanade!** Welcome to our little studio. ♡  
 > Someone’s knocking. See those ears on my beret? They missed their cue.  
 > Want to direct my second take?
 
-**[Try it in your browser](https://kanadeus.com/)** · **[Download the Windows beta](https://github.com/Linaqruf/kanadeus/releases/download/v0.1-beta/Kanadeus-v0.1-beta-Windows.zip)** · [Release notes and checksum](https://github.com/Linaqruf/kanadeus/releases) · [Build from source](docs/build.md)
+**[Try it in your browser](https://kanadeus.com/)** · **[Download the Windows beta](https://github.com/Linaqruf/kanadeus/releases/download/v0.1-beta/Kanadeus-v0.1-beta-Windows.zip)** · [Release notes & checksum](https://github.com/Linaqruf/kanadeus/releases) · [Build from source](docs/build.md)
 
-Direct a scene from one illustration. Your coding agent draws the layers and builds the rig. Pause on any frame to pin a note where you want a change.
+Direct an animated character scene from a single illustration. Your coding agent draws the layers and builds the rig; you pause on any frame and pin notes right where you want a change.
 
-To build a standalone studio from this checkout, install [Bun](https://bun.com/) 1.5.0 and run these commands in the repository root.
+## Try it with Kanade
+
+You can try the built-in lesson offline with two prepared takes—no account, coding agent, or artwork required.
+
+1. Open the [browser demo](https://kanadeus.com/), or extract the Windows ZIP into a writable folder and open **Studio.html** in Chrome or Edge.
+2. Choose **Learn with Kanade**, then **Play first take**.
+3. After the knocks, pause and pin an ear on her beret. Choose **Keep note**, then **Return with notes** to compare both takes.
+
+![In the lesson, a pin marks Kanade’s beret. The note asks “Can her ears hear it first?”](docs/studio.png)
+
+### Build from source (macOS, Linux, or Windows)
+
+To build a standalone executable from this repository, install [Bun](https://bun.com/) 1.5.0 and run:
 
 ```sh
 bun install --frozen-lockfile --ignore-scripts
 bun run compile
-./dist/kanadeus
+./dist/kanadeus        # Windows: dist\kanadeus.exe
 ```
 
-On Windows, run `dist\kanadeus.exe`. Open the address printed in the terminal. The studio runs without a separate Bun installation. The [build guide](docs/build.md#standalone-executable) covers storage and the built-in agent tools.
-
-## Try it with Kanade
-
-The lesson runs offline with two prepared takes. You can try it without an account, an agent or your own art.
-
-1. Extract the Windows ZIP into a folder you can write to.
-2. Open **Studio.html** in Chrome or Edge. Choose **Learn with Kanade**, then **Play first take**.
-3. After the knocks, pin an ear on her beret. Choose **Keep note**, then **Return with notes** to compare both takes.
-
-![In the lesson, a pin marks Kanade’s beret. The note asks “Can her ears hear it first?”](docs/studio.png)
+Open the loopback URL printed in your terminal. Once compiled, the executable bundles the studio and CLI tools and runs without a separate Bun installation. See the [build guide](docs/build.md#standalone-executable) for storage options and CLI usage.
 
 ## Bring your own character
 
 ![Give your coding agent a PNG and a brief from Kanadeus. Bring the layers and rig back to Kanadeus for review.](docs/commission.svg)
 
-This build includes the studio and its tools in one executable. Give your coding agent the path to that executable and open the work folder in the agent. No separate Bun installation or package download is needed there. Use Chrome or Edge for reviews. For older releases, follow the included setup guide.
+Kanadeus bundles the studio and all agent tools into one executable. Give your coding agent the path to that executable and open the commission folder in the agent—no separate Bun setup or package install is needed. Use **Chrome** or **Edge** for reviews. (For older releases, follow the setup guide included in that release.)
 
-**Before you send anything**, make sure you can adapt the artwork and share it with your tools. Agree on AI use and credit with the artist or client. Your agent or image service can send files to its provider. Check privacy settings and fees. The time target does not cap charges.
+> [!IMPORTANT]
+> **Permissions, privacy & costs**
+> - Make sure you have rights to adapt the artwork and share it with your tools, and agree on AI use and credits with the artist or client.
+> - Your coding agent or image provider may upload files to external services. Check privacy settings and pricing—the studio’s time target does not cap API charges.
+>
+> **Beta limits**
+> - Exports Iki models (`.iki`) only; Cubism and VTube Studio exports are not supported.
+> - Large head turns and new hand poses may require an additional reference.
 
-**Beta limits** · The studio exports Iki models (`.iki`). It cannot export Cubism or VTube Studio models. Large turns and new hand poses can require another reference.
+### 1. Choose a workspace
 
-To share a review, use **Save project file** and check the artwork and notes before sending the `.kanadeus` file. The recipient chooses **Open project**. For a standalone `.iki`, open its commission in Studio.html or prepare a brief with the original PNG, then choose **Import take** during review.
+Pick how you want to exchange files with your coding agent before loading your PNG:
 
-### Describe one moment
+| Workspace | How to start | Best for |
+| --- | --- | --- |
+| **PC library** (recommended) | Run **Start Kanadeus.cmd** (Windows) or `./dist/kanadeus` (built from source) | Automatic delivery of progress previews, drawings, and rigs into a local library |
+| **Offline ZIP** | Open **Studio.html** in Chrome or Edge | Single-file browser workflow where you download briefs and import takes manually |
 
-Start with **Artist self-review**. One request covers the drawing and the rig. **Match illustration** keeps the full frame.
+<details>
+<summary><strong>PC library steps</strong> (<code>Start Kanadeus.cmd</code> / <code>./dist/kanadeus</code>)</summary>
+
+1. Start the launcher and keep the terminal window open.
+2. Load your PNG, describe the scene, and choose **Prepare brief**.
+3. Open the work folder shown in the brief inside your coding agent.
+4. In Kanadeus, choose **Copy request** and paste it into the agent chat.
+
+Drawings, previews, and rigs appear in your PC library automatically. If you close the browser tab, re-open the URL or run the launcher again (keep the original terminal open). If port `4317` is in use, set `KANADEUS_PORT` to a free port before starting.
+
+</details>
+
+<details>
+<summary><strong>Offline ZIP steps</strong> (<code>Studio.html</code>)</summary>
+
+1. Load your PNG and describe the movement and details to preserve.
+2. Choose **Prepare brief**, then **Download kit and brief**, and extract the ZIP.
+3. Open the extracted folder (containing `brief.txt`) inside your coding agent.
+4. In Kanadeus, choose **Copy agent request** and paste it into the agent chat.
+5. When the agent finishes, choose **Import take** and select the `.layers.json` drawing and `.iki` rig (together or separately).
+
+</details>
+
+### 2. Describe one moment
+
+Start with **Artist self-review** (one request covers both drawing and rigging) and **Match illustration** (keeps the original framing). Write a short, concrete direction:
 
 > She hears the last train pull in. Her eyes move first, then she turns. Let the ribbon settle after she stops. Keep her little smile.
 
-| Artwork | What to check |
+| Artwork mode | How it works & what to check |
 | --- | --- |
-| **Redraw** (default) | The agent paints new editable layers from scratch. Compare the eyes, line weight and colors with your original. |
-| **Keep pixels** (experimental) | The agent separates visible pixels and fills hidden areas. Look for gaps or double edges on turns. |
-
-### Choose a workspace before you load your PNG
+| **Redraw** (default) | Paints new editable layers from scratch. Compare eyes, line weight, and colors against your original. |
+| **Keep pixels** (experimental) | Separates visible pixels and fills hidden areas. Check for seams, gaps, or double edges on turns. |
 
 <details>
-<summary><strong>Studio.html</strong> · I want to import the files myself</summary>
+<summary>Want to approve the drawing before rigging? (Guided 10-stage workflow)</summary>
 
-1. Choose your illustration. Describe the movement and the details to keep.
-2. Choose **Prepare brief**, then **Download kit and brief**. Extract the ZIP.
-3. In your agent, open the folder that contains `brief.txt`.
-4. In Kanadeus, choose **Copy agent request**. Paste it into the agent chat.
-5. Choose **Import take**. Select the `.layers.json` drawing and the `.iki` rig together or separately.
+Under **Review**, choose **Check with me** (and **View 10 stages** for guided Redraw):
+
+- The first reply is a plan. In the ZIP workflow, load the director’s JSON via **Load agent reply**.
+- At **step 4**, compare the retouched drawing and choose **Approve drawing** or **Request changes**.
+- Try the first rig at **step 5**.
+- At **step 9**, approve the motion or return your notes to the relevant specialist.
 
 </details>
 
-<details>
-<summary><strong>Start Kanadeus.cmd</strong> · I want the PC library to collect the files</summary>
+### 3. Review, inspect, and revise
 
-1. Open the launcher. Keep the terminal open.
-2. Choose your illustration. Describe the movement. Choose **Prepare brief**.
-3. In your agent, open the folder shown in the brief.
-4. In Kanadeus, choose **Copy request**. Paste it into the agent chat.
+- **Watch progress & previews (PC library):** The progress bar shows the current phase and **Agent time** (elapsed vs. target). As the agent shares roughs, close-ups, full paintings, or playable motion, use **Earlier updates** to inspect past notes; click any preview to pause the canvas, then **Follow latest** to resume live updates. Compare full paintings against the reference (close-ups may show only one eye or sleeve). Previews stay in the PC library and are excluded from exports.
+- **Stopping an agent:** To halt work or API usage, stop the agent in your chat. **Stop waiting** only withdraws the request from the studio desk.
+- **Pin notes & request revisions:** Watch at your intended viewing size. Pause on any frame, pin the area to change, and choose **Keep note**, then **Return with notes**. In the ZIP workflow, extract the new ZIP into your original work folder (beside `START.md`) and use the new brief under `updates/`.
+- **Idle motion & rig inspection:** At rest, supported rigs blink, breathe, and follow your cursor across the green stage (if reduced motion is enabled on your device, click **Idle motion** to start). Playing a scene or dragging a slider overrides idle motion. Choose **Inspect rig** to test expressions and poses with sliders; **Back to desk** restores your review without modifying the rig.
 
-The drawing and rig appear in your PC library automatically. If you close the browser tab, run the launcher again. Keep the original terminal open. If another program uses port 4317, set `KANADEUS_PORT` to a free port before starting Kanadeus.
+### 4. Finish, save, and share
 
-</details>
-
-<details>
-<summary>Can I approve the drawing before rigging?</summary>
-
-Yes. Under **Review**, choose **Check with me**. Select **View 10 stages** for the guided Redraw.
-
-The first reply is a plan. In the ZIP workflow, select the director’s JSON file with **Load agent reply**. At step 4, compare the retouched drawing and **Approve drawing** or **Request changes**. Try the first rig at step 5. At step 9, approve the motion or return your notes to the specialist who can help.
-
-</details>
-
-### Review the take
-
-Watch at the size you plan to use. Did the ribbon settle too early? Pause, pin the ribbon and choose **Keep note**. **Return with notes** prepares a revision. For a ZIP, extract it into your original work folder, beside `START.md`. Look for the new brief under `updates/`.
-
-In the PC library, the bar shows the current phase. **Agent time** shows elapsed time against your target. To stop work or charges, stop the agent in your chat. **Stop waiting** only withdraws the request from the desk.
-
-The artist can share a rough, close-ups, a full painting and playable motion. **Earlier updates** shows recent notes during the request. Choose a previous image to pause the canvas, then **Follow latest** to catch up. A detail can show just one eye or a sleeve. Use the full painting to compare with the reference. Progress previews stay in the PC library when you export.
-
-At rest, supported rigs blink, breathe and follow your cursor across the green stage. If your device requests reduced motion, choose **Idle motion** to start. Playing a scene or adjusting a slider takes control of the pose.
-
-Choose **Inspect rig** to try the character’s motions and expressions. Drag a slider to hold a pose, then adjust others. **Back to desk** restores your review without editing the rig. Supported rigs blink and breathe at rest unless reduced motion is enabled.
-
-When you like the rig, choose **Accept & finish**, then **Export project** or **New commission**. Choose **Reopen review** to revisit your decision. **Save project file** downloads a portable `.kanadeus` project with your takes and notes. Back up the editable work folder separately.
+- **Accept or revisit:** When you are happy with the rig, choose **Accept & finish**, then **Export project** or **New commission**. You can revisit your decision later with **Reopen review**.
+- **Save & share a review:** Choose **Save project file** to download a portable `.kanadeus` file containing your takes and notes. Review its contents before sharing; the recipient opens it with **Open project**. Back up your editable work folder separately.
+- **Load a standalone `.iki`:** Open its existing commission in `Studio.html` (or prepare a brief with the original PNG), then choose **Import take** during review.
 
 ## A little note from Linaqruf
 
@@ -110,10 +126,10 @@ If this little studio helps you make something, I’d love to see it. A credit, 
 
 ## Credit and permissions
 
-- **Your work** · Kanadeus claims no rights to your artwork, rigs or animations. Paid commissions are welcome. Crediting the studio for using the tools is optional.
-- **Studio code and tools** · [Apache 2.0](LICENSE). Keep the [notices](NOTICE) and mark modified files when sharing code. [Iki](https://github.com/zeikar/iki) uses the [MIT license](IKI-LICENSE.txt). The HTML players include software notices.
-- **Kanade** · Her [artwork terms](ARTWORK.md) welcome credited fan projects, indie goods and monetized videos. Ask first for corporate campaigns or products featuring her.
+- **Your work** · Kanadeus claims no rights to your artwork, rigs, or animations. Paid commissions are welcome, and crediting Kanadeus is optional.
+- **Studio code & tools** · [Apache 2.0](LICENSE). Keep the [notices](NOTICE) and mark modified files when sharing code. [Iki](https://github.com/zeikar/iki) is licensed under [MIT](IKI-LICENSE.txt). Exported HTML players embed software notices.
+- **Kanade** · Her [artwork terms](ARTWORK.md) welcome credited fan projects, indie goods, and monetized videos. Ask first for corporate campaigns or products featuring her.
 
 [Report a problem](https://github.com/Linaqruf/kanadeus/issues) · [Contribute](CONTRIBUTING.md) · [Drawing and motion checklist](kit/FINISH.md)
 
-Keep private artwork, project files, local paths and account details out of public reports.
+*Keep private artwork, project files, local paths, and account details out of public reports.*

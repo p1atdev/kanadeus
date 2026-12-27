@@ -1,8 +1,17 @@
 # Building Kanadeus
 
-The repository contains the browser studio, the local library service, the editable Kanadeus tools and the two rendered media files used in the lesson. Use [Bun](https://bun.com/) 1.5.0 for development. The integration tests also need desktop Chrome or Edge.
+This repository contains the browser studio, the local library server, the Kanadeus CLI tools, and the two rendered media files for Kanade’s offline lesson.
 
-## From a fresh checkout
+## Prerequisites
+
+- **[Bun](https://bun.com/) 1.5.0**
+- **Desktop Chrome or Edge** (required for integration tests and the `review` / `watch` CLI commands)
+
+No external account, character rig, or AI service is required to build or run tests.
+
+## Quick start
+
+Run these commands from the repository root:
 
 ```sh
 bun install --frozen-lockfile --ignore-scripts
@@ -11,15 +20,30 @@ bun run build
 bun run test
 ```
 
-Run these commands in the repository root. The build compiles the host executable and packages a Windows x64 release. Cross-compiling installs the target’s locked native dependencies in a temporary directory and may require network access. The lesson media is included for offline playback. No account, character rig or generation service is needed to build or test the studio.
+- `bun run build` compiles the host executable and packages the Windows x64 ZIP (plus its SHA-256 checksum) into `dist/`. Cross-compiling installs the target’s locked native dependencies in a temporary directory and may require network access.
+- For the **Offline ZIP** workflow, open `dist/windows/Studio.html`.
+- For the **PC library** workflow, run `bun run start`.
+- To run integration tests against Edge, run `bun run test dist/windows msedge`.
 
-The build writes the Windows ZIP and its SHA-256 checksum to `dist/`. Open `dist/windows/Studio.html` for the ZIP workflow. For the PC library, run `bun run start`. To run the tests in Edge, use `bun run test dist/windows msedge`.
+### Available scripts
 
-## TypeScript and code style
+| Command | Purpose |
+| --- | --- |
+| `bun run check` | Run `typecheck`, `lint`, and `format:check` together |
+| `bun run typecheck` | Run `tsc --noEmit` |
+| `bun run lint` | Run Oxlint with warnings treated as errors |
+| `bun run format` / `bun run format:check` | Format files or verify formatting with Oxfmt |
+| `bun run compile` | Build the standalone executable for the current OS and CPU (`dist/kanadeus` or `dist/kanadeus.exe`) |
+| `bun run build` | Build executables and package the Windows release ZIP in `dist/` |
+| `bun run start` | Launch the compiled local studio and open it in your browser |
+| `bun run test` | Run browser & storage integration tests (`[dir] [msedge]`) |
+| `bun run test:compiled` | Test the standalone executable in isolation without Bun on `PATH` (add `--review` to test Chrome/Edge too) |
 
-`bun run check` runs the TypeScript compiler without emitting files, Oxlint with warnings treated as errors, and Oxfmt in check mode. Run each check separately with `bun run typecheck`, `bun run lint` or `bun run format:check`. Use `bun run format` to apply formatting. Generated distributions and local work folders are excluded.
+### TypeScript and code style
 
-Use `.ts` for source modules and `.js` for relative imports. The [kit manifest](../kit/files.json) lists the guides and editable drawing helpers copied into work folders. The executable includes the CLI, native canvas library, browser automation and prebuilt player scripts.
+- Use `.ts` for source files and `.js` extensions for relative imports.
+- Generated distributions (`dist/`) and local work folders (`library/`, `checks/`, `orders/`, `commissions/`) are excluded from checks and formatting.
+- The [kit manifest](../kit/files.json) explicitly lists the guides and editable drawing helpers bundled into work folders.
 
 ## Standalone executable
 
@@ -28,17 +52,26 @@ bun run compile
 bun run test:compiled
 ```
 
-`bun run compile` rebuilds the distribution and runs `bun build --compile` for the current OS and CPU. For an ahead-of-time build with Bun 1.5.0, use `bun run compile --aot`. The executable embeds the studio HTML, lesson and work folder templates. The test copies just the executable into a temporary directory, starts it without Bun on the search path and checks the full path from a synthetic drawing to delivery. Add `--review` to `bun run test:compiled` to exercise Chrome or Edge as well.
+`bun run compile` prepares the studio assets and runs `bun build --compile` for the current OS and CPU. The single executable embeds `Studio.html`, Kanade’s lesson, work folder templates, native canvas bindings, Playwright browser automation, and prebuilt HTML players.
 
-To cross-compile for Windows x64, run `bun run compile --target=bun-windows-x64`. Bun downloads the target runtime on the first build. Run the resulting `dist/kanadeus.exe` on Windows to test it.
+- **Ahead-of-time build (Bun 1.5.0):** `bun run compile --aot`
+- **Cross-compile for Windows x64:** `bun run compile --target=bun-windows-x64` (Bun downloads the target runtime on first build; test the resulting `dist/kanadeus.exe` on Windows)
+- **Run the studio:** `./dist/kanadeus` (macOS/Linux) or `.\dist\kanadeus.exe` (Windows). Open the printed loopback URL and keep the terminal open; press `Ctrl+C` to stop.
+- **Inspect CLI commands:** `./dist/kanadeus --help`
 
-Run `./dist/kanadeus` on macOS or Linux, or `.\dist\kanadeus.exe` on Windows. Open the printed loopback URL and keep the terminal open. Press Ctrl+C to stop. The studio and CLI share the same executable. Run `kanadeus --help` for the command list.
+### Environment variables
 
-By default the server uses port 4317 and stores projects in `library/` beside the executable. Move the executable to a writable folder before creating projects, or set `KANADEUS_HOME` to a persistent library directory. Set `KANADEUS_PORT` to change the port. The compiled app reads these variables from the process environment and ignores local `.env` and `bunfig.toml` files.
+The compiled executable reads variables from the process environment and ignores local `.env` and `bunfig.toml` files.
 
-## Run the tools
+| Variable | Default | Description |
+| --- | --- | --- |
+| `KANADEUS_PORT` | `4317` | Loopback port for the local library server |
+| `KANADEUS_HOME` | `library/` beside the executable | Persistent directory for saved PC library projects (move the executable to a writable folder or set this variable) |
+| `KANADEUS_BROWSER` | Auto-detected Chrome/Edge | Explicit Chromium executable path for `review` and `watch` |
 
-Run these commands from a work folder. Substitute the full path to the executable if it is outside PATH. The PC library includes that path in the request. For ZIP assignments, give the agent the path separately.
+## CLI tools
+
+Run tool commands from inside a commission work folder (use the full executable path if `kanadeus` is not on `PATH`; the PC library includes it automatically in copied requests, while ZIP assignments require providing it separately):
 
 ```sh
 kanadeus brief --emit
@@ -47,66 +80,76 @@ kanadeus build take-01
 kanadeus review take-01 check-01
 ```
 
-Rig creation already writes the player. Use the build command to regenerate it. Review and watch need a local Chrome or Edge installation. Set KANADEUS_BROWSER to an explicit Chromium executable path when needed.
+- `kanadeus rig` already writes the offline player; use `kanadeus build <take>` only to regenerate it.
+- Guided offline assignments use `kanadeus handoff reply.json next.json` to advance checkpoints.
+- PC library assignments use the ticket-specific `begin`, `status`, `pause`, and `finish` commands printed in the copied request.
+- **Security:** Only run trusted drawing and motion modules. The `--aot` build enables `--aot-allow-code-from-disk` so `rig` and `pass` can import local modules; the studio never executes them automatically.
 
-Only run trusted drawing and motion modules. The AOT build enables `--aot-allow-code-from-disk` so rig and pass can import them. The studio never runs these modules automatically.
+## Architecture & where to make changes
 
-Guided offline assignments use `kanadeus handoff reply.json next.json` to advance a checkpoint. In the PC library, use the ticket-specific begin, status, pause and finish commands printed in the request.
-
-## Where to make changes
+### Browser studio (`src/`)
 
 | Path | Responsibility |
 | --- | --- |
-| [studio.ts](../src/studio.ts) | Owns the current commission, selection and review actions |
-| [intake.ts](../src/intake.ts) and [brief.ts](../src/brief.ts) | Turn form choices into an assignment for the client to share |
-| [stage.ts](../src/stage.ts) and [inspect.ts](../src/inspect.ts) | Play a take, place a pin and compare painting details |
-| [rig-preview.ts](../src/rig-preview.ts) | Play idle motion and let clients try gestures, expressions and poses without editing a take |
-| [progress.ts](../src/progress.ts) | Show the reported phase or guided role and the PC library’s elapsed agent time |
-| [review.ts](../src/review.ts) | Show the current step, next action and history for the chosen workspace |
-| [previews.ts](../src/previews.ts) | Show agent previews on the stage without creating takes or moving review pins |
-| [project.ts](../src/project.ts) | Validate projects, read artwork and restore the offline working copy |
-| [library.ts](../src/library.ts) | Save a PC project, track one active request and collect the result |
-| [studio.ts in the kit](../kit/src/studio.ts) | Decide whose turn it is and validate the reply. Both workspaces use these rules. |
-| [local](../local/) | Loopback server, saved library and assignment handoff |
-| [kit](../kit/) | Drawing, rigging, physics, animation and review tools compiled into the executable |
-| [Kanadeus skill](../kit/skills/kanadeus/SKILL.md) | Instructions the agent reads in the commission folder. Both workspaces include it automatically. |
-| [kit/files.json](../kit/files.json) | Explicit list of files shared with each commission |
-| [commission.svg](commission.svg) | Shows what the client and agent exchange. The build embeds the README diagram in the offline setup guide. |
-| [local/worker](../local/worker/) | Ticket commands for PC orders |
-| [scripts/build.ts](../scripts/build.ts) | Prepares the studio HTML, templates and browser players |
-| [scripts/compile.ts](../scripts/compile.ts) | Builds the executable and Windows ZIP |
-| [local/standalone.ts](../local/standalone.ts) | Embeds the generated studio and tools for the standalone executable |
-| [tests/beta.ts](../tests/beta.ts) | Runs both workspaces against synthetic inputs in a temporary test library |
+| [src/studio.ts](../src/studio.ts) | Owns the current commission, selection, and review actions |
+| [src/intake.ts](../src/intake.ts), [src/brief.ts](../src/brief.ts) | Turn form choices into a shareable assignment |
+| [src/stage.ts](../src/stage.ts), [src/inspect.ts](../src/inspect.ts) | Play a take, place review pins, and compare painting details |
+| [src/rig-preview.ts](../src/rig-preview.ts) | Play idle motion and preview gestures, expressions, and poses without editing a take |
+| [src/progress.ts](../src/progress.ts) | Display the reported phase or guided role and PC library elapsed agent time |
+| [src/review.ts](../src/review.ts) | Display the current step, next action, and history for the active workspace |
+| [src/previews.ts](../src/previews.ts) | Display agent previews on the stage without creating takes or moving review pins |
+| [src/project.ts](../src/project.ts) | Validate projects, read artwork, and restore the offline working copy |
+| [src/library.ts](../src/library.ts) | Save a PC project, track one active request, and collect deliveries |
 
-The build removes the `.in` suffix from the two agent instruction templates when preparing a work folder. Keep the opening of [kit/README.md](../kit/README.md) in sync with [kit/START.md](../kit/START.md). The PC library substitutes [its own setup steps](../kit/LOCAL.md) there.
+### Local server, kit & build pipeline
 
-Register new commands and help text in [local/standalone.ts](../local/standalone.ts). Keep demonstration art, client data and credentials outside the kit. Rebuild before running the browser tests.
+| Path | Responsibility |
+| --- | --- |
+| [local/](../local/) | Loopback server, saved PC library, and assignment handoff |
+| [local/worker/](../local/worker/) | Ticket commands (`begin`, `status`, `pause`, `finish`) for PC library orders |
+| [local/standalone.ts](../local/standalone.ts) | Entry point embedding the generated studio and tools; register new CLI commands and help text here |
+| [kit/](../kit/) | Drawing, rigging, physics, animation, and review tools compiled into the executable |
+| [kit/src/studio.ts](../kit/src/studio.ts) | Shared turn-tracking and reply-validation rules used by both workspaces |
+| [kit/skills/kanadeus/SKILL.md](../kit/skills/kanadeus/SKILL.md) | Agent instructions bundled automatically into every commission folder |
+| [kit/files.json](../kit/files.json) | Explicit manifest of files copied into each commission folder |
+| [docs/commission.svg](commission.svg) | Workflow diagram embedded into both the README and the offline setup guide |
+| [scripts/build.ts](../scripts/build.ts) | Builds `Studio.html`, work folder templates, and browser players |
+| [scripts/compile.ts](../scripts/compile.ts) | Compiles the standalone executable and packages the Windows release ZIP |
+| [tests/beta.ts](../tests/beta.ts) | End-to-end tests for both workspaces using synthetic inputs in a temporary library |
 
-## Follow a commission
+### Build invariants
 
-In both workspaces, the browser owns the current review. A take has its own ID so two revisions with identical pixels can have different notes. Each note refers to that ID, a moment and a crop. Opening a portable file checks its checksum first. All three sources of projects then pass through `validateProject`.
+- The build strips the `.in` suffix from agent instruction templates (`AGENTS.md.in`, `CLAUDE.md.in`) when assembling work folders.
+- Keep the opening setup section of [kit/README.md](../kit/README.md) byte-identical to [kit/START.md](../kit/START.md); the PC library build replaces that prefix with [kit/LOCAL.md](../kit/LOCAL.md).
+- Keep demonstration art, client data, and credentials outside `kit/`.
+- Rebuild (`bun run build`) before running browser tests (`bun run test`).
 
-**Offline ZIP.** The browser keeps one working copy in IndexedDB. The client downloads an assignment and imports the result. A portable project carries the artwork and review history. The artist keeps editable source files in the work folder.
+## How commissions flow
 
-**PC library.** The browser sends the brief to the local server. The server writes a ticket and prepares a work folder. The client gives the ticket to their agent. The worker can share a PNG or an embedded Iki rig with a status update. The browser checks for updates while the review is open. Previews stay in the library. The studio never starts a paid agent on its own.
+In both workspaces, the browser owns the active review state:
 
-**Client approval.** A delivery opens for review, including after artist self-review. Acceptance saves the chosen rig ID with the project. Reopening clears that choice and keeps takes and notes. Portable projects retain the decision. The journey test in [beta.ts](../tests/beta.ts) exercises preview isolation, withdrawal, approval and starting again.
+- Every take gets a unique ID so two revisions with identical pixels can hold distinct review notes. Each note references a take ID, timestamp, and crop.
+- Opening a portable `.kanadeus` file verifies its checksum first; all project sources pass through `validateProject`.
+- **Offline ZIP:** The browser stores one working copy in IndexedDB. The client downloads an assignment and imports deliverables manually, while the artist keeps editable source files in the work folder.
+- **PC library:** The browser sends the brief to the local server, which writes a ticket and prepares a work folder. The client hands the ticket to their agent; the worker may attach PNG or embedded `.iki` previews via `status` while the browser polls for updates. Previews remain in the library, and the studio never launches a paid agent on its own.
+- **Approval & persistence:** Every delivery opens for review (including after artist self-review). Accepting saves the chosen rig ID; reopening clears that decision while keeping takes and notes. Portable files preserve the approval state.
+- **Concurrency safety:** The local library checks the project version before overwriting saved state, records a delivery and retires its ticket atomically, and preserves the previous review if a save fails. When modifying this flow, run `bun run test` (which covers preview isolation, withdrawal, approval, interrupted deliveries in [tests/beta.ts](../tests/beta.ts), and stale-edit checks in [tests/storage.ts](../tests/storage.ts)).
 
-The library checks the project version before replacing the saved state. On delivery it records the new take and retires the ticket in one state update. If a save fails, keep the earlier review available for retry. When changing this flow, run the interrupted delivery test in [beta.ts](../tests/beta.ts) and the stale edit checks in [storage.ts](../tests/storage.ts) with `bun run test`.
+## Release checklist
 
-## Check a release
+Keep `THIRD-PARTY.txt`, [LICENSE](../LICENSE), [NOTICE](../NOTICE), [IKI-LICENSE.txt](../IKI-LICENSE.txt), and [ARTWORK.md](../ARTWORK.md) in the Windows ZIP. Commission folders include the software notices automatically, standalone HTML players embed them in source, and Kanade’s lesson remains embedded in the studio.
 
-Keep the generated `THIRD-PARTY.txt`, [LICENSE](../LICENSE), [NOTICE](../NOTICE), [Iki's license](../IKI-LICENSE.txt) and the [Kanade media terms](../ARTWORK.md) with the Windows download. Both commission workflows copy the software notices into the work folder. Each standalone HTML player carries the software notices in its source. Kanade's lesson stays in the studio.
+1. Run `bun run build` on a fresh checkout and verify reproducibility against a second build using the same lockfile.
+2. Extract the Windows ZIP into an empty, writable folder whose path contains spaces, then run:
+   ```sh
+   bun run test "path to extracted folder"
+   bun run test "path to extracted folder" msedge
+   ```
+3. Launch **Start Kanadeus.cmd** and verify that Kanade’s lesson plays, a request copies cleanly, and an earlier review reopens with its original notes and takes. Stop the server with `Ctrl+C`.
+4. Upload only the Windows ZIP and its matching `.sha256` file to the GitHub release (never the working directory, which may contain test libraries or personal projects).
 
-1. Run the build on a fresh checkout. Compare the archive with a second build using the same lockfile.
-2. Extract the ZIP into an empty folder. Use a writable Windows path with spaces. Run `bun run test "path to extracted folder"` and `bun run test "path to extracted folder" msedge`.
-3. Try the launcher. Check that Kanade's lesson plays, a request can be copied and an earlier review opens with both its original notes and its takes. Stop the local server with Ctrl+C.
-4. Attach only the Windows ZIP and its matching SHA-256 file to the GitHub release. The generated folder can contain test libraries or personal work.
-
-Use PowerShell to check a downloaded ZIP.
+To verify a downloaded ZIP on Windows with PowerShell, compare the output of the following command against the release’s `.sha256` file (back up existing work folders before upgrading):
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\Kanadeus-v0.1-beta-Windows.zip
 ```
-
-Compare the displayed hash with the value in the release's `.sha256` file. Back up your working folders before replacing an earlier version.
