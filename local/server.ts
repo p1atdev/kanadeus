@@ -1,5 +1,6 @@
 import http from 'node:http'
 import { spawn } from 'node:child_process'
+import fsSync from 'node:fs'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createHash, randomBytes } from 'node:crypto'
@@ -21,9 +22,16 @@ export interface ServerOptions {
 const host = '127.0.0.1'
 // Only reuse a listener for this installation and this library. Do not send
 // local paths, project information or the studio's API key in the probe.
+const canonical = (dir: string) => {
+  try {
+    return fsSync.realpathSync(dir)
+  } catch {
+    return path.resolve(dir)
+  }
+}
 const instance = (base: string, root: string) =>
   createHash('sha256')
-    .update(JSON.stringify([base, path.resolve(root)]))
+    .update(JSON.stringify([canonical(base), canonical(root)]))
     .digest('hex')
 const limit = 220 * 1024 * 1024
 async function body(req: http.IncomingMessage) {
@@ -145,13 +153,19 @@ export async function start(studio: Studio) {
     }
     console.log('Kanadeus is already running at ' + url + '\nKeep the original launcher window open.')
   }
-  if (
-    process.platform === 'win32' &&
-    process.argv.includes('--open') &&
-    process.env.KANADEUS_NO_OPEN !== '1'
-  ) {
-    spawn('explorer.exe', [url], { stdio: 'ignore', windowsHide: true }).on('error', () =>
-      console.log('Open the address above in your browser.')
-    )
+  if (process.argv.includes('--open') && process.env.KANADEUS_NO_OPEN !== '1') {
+    const opener =
+      process.platform === 'win32'
+        ? 'explorer.exe'
+        : process.platform === 'darwin'
+          ? 'open'
+          : process.platform === 'linux'
+            ? 'xdg-open'
+            : null
+    if (opener) {
+      spawn(opener, [url], { stdio: 'ignore', windowsHide: true }).on('error', () =>
+        console.log('Open the address above in your browser.')
+      )
+    }
   }
 }

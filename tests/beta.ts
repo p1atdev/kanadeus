@@ -31,18 +31,20 @@ function zipNames(zip: Buffer) {
 }
 const root = path.resolve(process.argv[2] || 'dist/windows')
 const notices = ['LICENSE', 'NOTICE', 'IKI-LICENSE.txt']
+const entries = fs
+  .readdirSync(root)
+  .filter((s) => s !== 'library')
+  .sort()
+const isMac = entries.includes('Start Kanadeus.command')
 assert.deepEqual(
-  fs
-    .readdirSync(root)
-    .filter((s) => s !== 'library')
-    .sort(),
+  entries,
   [
     ...notices,
     'ARTWORK.md',
     'START HERE.txt',
-    'Start Kanadeus.cmd',
+    isMac ? 'Start Kanadeus.command' : 'Start Kanadeus.cmd',
     'Studio.html',
-    'kanadeus.exe',
+    isMac ? 'kanadeus' : 'kanadeus.exe',
     'THIRD-PARTY.txt',
   ].sort()
 )
@@ -53,7 +55,11 @@ const pageSource = read('Studio.html')
 const url = (name) => pathToFileURL(path.join(root, name)).href
 const libraryKit: Record<string, string> = JSON.parse(fs.readFileSync('dist/agent-tools.json', 'utf8'))
 const exe =
-  process.platform === 'win32' ? path.join(root, 'kanadeus.exe') : path.resolve('dist/kanadeus')
+  process.platform === 'win32'
+    ? path.join(root, 'kanadeus.exe')
+    : isMac
+      ? path.join(root, 'kanadeus')
+      : path.resolve('dist/kanadeus')
 const resource = pageSource.match(/<script id="resources" type="application\/json">([^<]+)<\/script>/)
 assert.ok(resource, 'Missing offline resources')
 const media = JSON.parse(resource[1])
@@ -103,7 +109,7 @@ console.log('PASS · public package, lesson media and matching commission tools'
 const library = fs.mkdtempSync(path.join(path.dirname(root), 'beta-qa-'))
 console.log(library)
 await checkStorage(library)
-if (process.platform === 'win32') {
+if (process.platform === 'win32' && !isMac) {
   fs.copyFileSync(path.join(root, 'Start Kanadeus.cmd'), path.join(library, 'Start Kanadeus.cmd'))
   const cmd = spawnSync(
     'cmd.exe',
@@ -118,6 +124,19 @@ if (process.platform === 'win32') {
       env: { ...process.env, PATH: process.env.SystemRoot + '\\System32' },
     }
   )
+  assert.equal(cmd.status, 1, cmd.stderr)
+  assert.match(cmd.stdout, /Extract every file/)
+}
+if (process.platform === 'darwin' && isMac) {
+  const launcher = path.join(library, 'Start Kanadeus.command')
+  fs.copyFileSync(path.join(root, 'Start Kanadeus.command'), launcher)
+  fs.chmodSync(launcher, 0o755)
+  const cmd = spawnSync('/bin/sh', [launcher], {
+    cwd: library,
+    encoding: 'utf8',
+    input: '\n',
+    timeout: 6000,
+  })
   assert.equal(cmd.status, 1, cmd.stderr)
   assert.match(cmd.stdout, /Extract every file/)
 }

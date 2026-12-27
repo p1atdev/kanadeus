@@ -7,7 +7,7 @@ const crcTable = Array.from({ length: 256 }, (_, n) => {
   for (let i = 0; i < 8; i++) n = (n >>> 1) ^ (n & 1 ? 0xedb88320 : 0)
   return n
 })
-export type ZipEntry = [string, Uint8Array<ArrayBuffer>]
+export type ZipEntry = [string, Uint8Array<ArrayBuffer>, number?]
 function crc(bytes: Uint8Array) {
   let sum = 0xffffffff
   for (const byte of bytes) sum = crcTable[(sum ^ byte) & 255] ^ (sum >>> 8)
@@ -60,8 +60,11 @@ export function zipFiles(files: ZipEntry[], now = new Date()) {
     total = 0
   const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)
   const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()
-  for (const [name, bytes] of files) {
+  for (const [name, bytes, mode] of files) {
     const fname = utf8.encode(name)
+    const unix = mode !== undefined
+    const madeBy = unix ? (3 << 8) | 20 : 20
+    const attrs = unix ? ((0o100000 | (mode & 0o777)) << 16) >>> 0 : 0
     const entry = [
       ...word(20),
       ...word(0x800),
@@ -82,7 +85,7 @@ export function zipFiles(files: ZipEntry[], now = new Date()) {
       75,
       1,
       2,
-      ...word(20),
+      ...word(madeBy),
       ...entry,
       0,
       0,
@@ -90,10 +93,7 @@ export function zipFiles(files: ZipEntry[], now = new Date()) {
       0,
       0,
       0,
-      0,
-      0,
-      0,
-      0,
+      ...dword(attrs),
       ...dword(offset),
       ...fname,
     ])

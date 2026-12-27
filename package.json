@@ -7,6 +7,8 @@
   "type": "module",
   "scripts": {
     "build": "bun scripts/compile.ts --package",
+    "build:macos": "bun scripts/compile.ts --package=macos",
+    "build:all": "bun scripts/compile.ts --package=all",
     "compile": "bun scripts/compile.ts",
     "test": "bun tests/beta.ts",
     "test:compiled": "bun tests/compiled.ts",

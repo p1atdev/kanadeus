@@ -1,0 +1,76 @@
+Kanadeus v0.1 beta for macOS
+============================
+
+TRY THE OFFLINE LESSON (NO ACCOUNT OR AGENT NEEDED)
+1. Extract this ZIP into a folder you can write to.
+2. Open Studio.html in Chrome or Edge.
+3. Choose "Learn with Kanade", then "Play first take".
+4. After the knocks, pause and pin an ear on her beret. Choose
+   "Keep note", then "Return with notes" to compare both takes.
+
+FIRST LAUNCH ON MACOS (UNSIGNED BUILD)
+If macOS blocks Start Kanadeus.command or kanadeus on first launch:
+- Control-click (right-click) Start Kanadeus.command and choose Open,
+  or allow it in System Settings > Privacy & Security.
+- Or run this command in Terminal inside the extracted folder:
+    xattr -dr com.apple.quarantine . && chmod +x kanadeus "Start Kanadeus.command"
+
+BEFORE USING YOUR OWN PNG
+- Keep ./kanadeus available to your coding agent (it bundles the local
+  library and all drawing, rigging, and review tools). Run tool
+  commands from the work folder; if kanadeus is not on PATH, give the
+  agent its full path. Only run drawing/motion modules you trust.
+- Make sure you have rights to adapt and share the artwork, and agree
+  on AI use and credits with the artist or client.
+- Your agent may send files to its provider. Check privacy settings
+  and fees. The studio's time target does not cap API charges.
+- Beta limits: exports Iki models (.iki) only (no Cubism or VTube
+  Studio export). Large turns or new hand poses may need another
+  reference.
+
+1. CHOOSE A WORKSPACE
+  Start Kanadeus.command   PC library (recommended). Automatically
+                           collects previews, drawings, and rigs. Keep
+                           the Terminal window open. (Closed the browser
+                           tab? Run the launcher again or reopen the URL
+                           shown there.)
+  Studio.html              Offline ZIP workflow. Download briefs and
+                           import each drawing and rig manually.
+
+2. START YOUR FIRST COMMISSION
+1. Load a PNG. Describe one movement and one detail to keep.
+2. Start with "Artist self-review" and "Match illustration".
+   ("Redraw" paints new layers from scratch, so details can change.)
+3. Choose "Prepare brief" and follow the steps for your workspace
+   (open "Setup guide" if you need help).
+4. Paste the copied request into your coding agent chat.
+   - PC library: Agent time counts from start to pause/finish. Open
+     shared previews to compare with your PNG. To stop work or charges,
+     stop the agent in chat ("Stop waiting" only clears the desk).
+   - Studio.html: Import the finished .layers.json and .iki via
+     "Import take".
+
+3. REVIEW, INSPECT, AND SAVE
+- Pin notes: Pause on a frame, pin a detail, and choose "Keep note",
+  then "Return with notes". Give the new request to your agent in the
+  same work folder.
+- Guided review ("Check with me"): Approve the drawing before rigging
+  and the motion before delivery, or choose "Request changes".
+- Idle & Inspect rig: Supported rigs blink, breathe, and follow your
+  cursor at rest (with reduced motion enabled, click "Idle motion").
+  Choose "Inspect rig" to test expressions and poses with sliders;
+  "Back to desk" restores your review without editing the rig.
+- Finish & save: When happy, choose "Accept & finish", then
+  "Export project" or "New commission" (or "Reopen review" later).
+  "Save project file" downloads a portable .kanadeus review. Back up
+  your editable work folder separately.
+
+TROUBLESHOOTING
+- Browser stayed closed? Copy the URL printed in the Terminal window.
+- Lost connection? Restart Start Kanadeus.command and refresh the tab.
+- Withdrew a request? Stop your coding agent in chat too.
+- Port 4317 in use? Run: KANADEUS_PORT=4318 ./kanadeus --open
+
+Kanadeus by Linaqruf. See LICENSE and NOTICE for the studio,
+IKI-LICENSE.txt for Iki, THIRD-PARTY.txt for dependencies, and
+ARTWORK.md for Kanade and her lesson.

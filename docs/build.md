@@ -35,6 +35,8 @@ bun run test
 | `bun run format` / `bun run format:check` | Format files or verify formatting with Oxfmt |
 | `bun run compile` | Build the standalone executable for the current OS and CPU (`dist/kanadeus` or `dist/kanadeus.exe`) |
 | `bun run build` | Build executables and package the Windows release ZIP in `dist/` |
+| `bun run build:macos` | Build and package a macOS release ZIP in `dist/` (host arch on macOS, or `arm64` elsewhere; add `--target=bun-darwin-x64` for Intel) |
+| `bun run build:all` | Build and package Windows x64, macOS arm64, and macOS x64 release ZIPs in `dist/` |
 | `bun run start` | Launch the compiled local studio and open it in your browser |
 | `bun run test` | Run browser & storage integration tests (`[dir] [msedge]`) |
 | `bun run test:compiled` | Test the standalone executable in isolation without Bun on `PATH` (add `--review` to test Chrome/Edge too) |
@@ -55,8 +57,8 @@ bun run test:compiled
 `bun run compile` prepares the studio assets and runs `bun build --compile` for the current OS and CPU. The single executable embeds `Studio.html`, Kanade’s lesson, work folder templates, native canvas bindings, Playwright browser automation, and prebuilt HTML players.
 
 - **Ahead-of-time build (Bun 1.5.0):** `bun run compile --aot`
-- **Cross-compile for Windows x64:** `bun run compile --target=bun-windows-x64` (Bun downloads the target runtime on first build; test the resulting `dist/kanadeus.exe` on Windows)
-- **Run the studio:** `./dist/kanadeus` (macOS/Linux) or `.\dist\kanadeus.exe` (Windows). Open the printed loopback URL and keep the terminal open; press `Ctrl+C` to stop.
+- **Cross-compile for another OS/CPU:** `bun run compile --target=bun-windows-x64`, `bun run compile --target=bun-darwin-arm64`, or `bun run compile --target=bun-darwin-x64` (Bun downloads the target runtime on first build; add `--package` to create the matching release ZIP)
+- **Run the studio:** `./dist/kanadeus` (macOS/Linux) or `.\dist\kanadeus.exe` (Windows). Pass `--open` to open the browser automatically. Keep the terminal open and press `Ctrl+C` to stop.
 - **Inspect CLI commands:** `./dist/kanadeus --help`
 
 ### Environment variables
@@ -114,7 +116,7 @@ kanadeus review take-01 check-01
 | [kit/files.json](../kit/files.json) | Explicit manifest of files copied into each commission folder |
 | [docs/commission.svg](commission.svg) | Workflow diagram embedded into both the README and the offline setup guide |
 | [scripts/build.ts](../scripts/build.ts) | Builds `Studio.html`, work folder templates, and browser players |
-| [scripts/compile.ts](../scripts/compile.ts) | Compiles the standalone executable and packages the Windows release ZIP |
+| [scripts/compile.ts](../scripts/compile.ts) | Compiles the standalone executable and packages Windows and macOS release ZIPs |
 | [tests/beta.ts](../tests/beta.ts) | End-to-end tests for both workspaces using synthetic inputs in a temporary library |
 
 ### Build invariants
@@ -137,19 +139,25 @@ In both workspaces, the browser owns the active review state:
 
 ## Release checklist
 
-Keep `THIRD-PARTY.txt`, [LICENSE](../LICENSE), [NOTICE](../NOTICE), [IKI-LICENSE.txt](../IKI-LICENSE.txt), and [ARTWORK.md](../ARTWORK.md) in the Windows ZIP. Commission folders include the software notices automatically, standalone HTML players embed them in source, and Kanade’s lesson remains embedded in the studio.
+Keep `THIRD-PARTY.txt`, [LICENSE](../LICENSE), [NOTICE](../NOTICE), [IKI-LICENSE.txt](../IKI-LICENSE.txt), and [ARTWORK.md](../ARTWORK.md) in every release ZIP. Commission folders include the software notices automatically, standalone HTML players embed them in source, and Kanade’s lesson remains embedded in the studio.
 
-1. Run `bun run build` on a fresh checkout and verify reproducibility against a second build using the same lockfile.
-2. Extract the Windows ZIP into an empty, writable folder whose path contains spaces, then run:
+1. Run `bun run build` (Windows), `bun run build:macos` (macOS), or `bun run build:all` on a fresh checkout and verify reproducibility against a second build using the same lockfile.
+2. Extract the ZIP into an empty, writable folder whose path contains spaces, then run:
    ```sh
    bun run test "path to extracted folder"
    bun run test "path to extracted folder" msedge
    ```
-3. Launch **Start Kanadeus.cmd** and verify that Kanade’s lesson plays, a request copies cleanly, and an earlier review reopens with its original notes and takes. Stop the server with `Ctrl+C`.
-4. Upload only the Windows ZIP and its matching `.sha256` file to the GitHub release (never the working directory, which may contain test libraries or personal projects).
+3. Launch **Start Kanadeus.cmd** (Windows) or **Start Kanadeus.command** (macOS) and verify that Kanade’s lesson plays, a request copies cleanly, and an earlier review reopens with its original notes and takes. Stop the server with `Ctrl+C`.
+4. Upload only the release ZIPs and their matching `.sha256` files to the GitHub release (never the working directory, which may contain test libraries or personal projects).
 
-To verify a downloaded ZIP on Windows with PowerShell, compare the output of the following command against the release’s `.sha256` file (back up existing work folders before upgrading):
+To verify a downloaded ZIP, compare the output against the release’s `.sha256` file (back up existing work folders before upgrading):
 
 ```powershell
+# Windows (PowerShell)
 Get-FileHash -Algorithm SHA256 .\Kanadeus-v0.1-beta-Windows.zip
+```
+
+```sh
+# macOS
+shasum -a 256 Kanadeus-v0.1-beta-macOS-arm64.zip
 ```
